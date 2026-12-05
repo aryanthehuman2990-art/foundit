@@ -256,6 +256,40 @@
     margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--gray-100);
   }
 
+  /* ── PHOTO ── */
+  .card-photo {
+    width: 100%; height: 180px; object-fit: contain;
+    border-radius: 10px; display: block; background: #f1f5f9;
+  }
+  .photo-preview-wrap { position: relative; display: inline-block; }
+  .photo-preview {
+    width: 100%; max-height: 160px; object-fit: cover;
+    border-radius: 10px; display: block; margin-top: 6px;
+    border: 2px solid var(--gray-200);
+  }
+  .photo-clear {
+    position: absolute; top: 10px; right: 6px;
+    background: rgba(0,0,0,.55); color: #fff; border: none;
+    border-radius: 50%; width: 24px; height: 24px; font-size: .8rem;
+    cursor: pointer; line-height: 24px; text-align: center;
+  }
+
+  /* ── MATCH CHIP ── */
+  .match-chips { display: flex; flex-direction: column; gap: 5px; }
+  .match-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #fef9c3; color: #854d0e; border: 1.5px solid #fde68a;
+    border-radius: 50px; padding: 4px 10px; font-size: .78rem; font-weight: 700;
+    cursor: pointer; transition: background .15s; text-align: left;
+    font-family: 'Nunito', sans-serif;
+  }
+  .match-chip:hover { background: #fef08a; }
+  @keyframes match-glow {
+    0%,100% { box-shadow: var(--shadow); }
+    30%,70%  { box-shadow: 0 0 0 4px #fde68a, 0 0 18px 4px #fbbf24; }
+  }
+  .card.match-highlight { animation: match-glow 1.4s ease; }
+
   /* ── RESPONSIVE ── */
   @media(max-width:480px){
     header h1 { font-size: 1.6rem; }
@@ -354,6 +388,14 @@
             <label for="f-desc">Short Description *</label>
             <textarea id="f-desc" placeholder="Colour, size, any identifying marks…" maxlength="220"></textarea>
             <span class="error-msg" id="err-desc"></span>
+          </div>
+          <div class="form-group full">
+            <label for="f-photo">Photo <span style="font-weight:400;color:var(--gray-400)">(optional)</span></label>
+            <input type="file" id="f-photo" accept="image/*" />
+            <div class="photo-preview-wrap" id="photo-preview-wrap" style="display:none">
+              <img id="photo-preview" class="photo-preview" src="" alt="Preview" />
+              <button type="button" class="photo-clear" id="photo-clear" title="Remove photo">✕</button>
+            </div>
           </div>
           <div class="form-group">
             <label for="f-pin">4-Digit Secret PIN *</label>
@@ -458,10 +500,10 @@ function showToast(msg, type='') {
 
 // ── STORAGE ──────────────────────────────────────────────
 function load() {
-  return JSON.parse(localStorage.getItem('foundit_items') || '[]');
+  return JSON.parse(localStorage.getItem('foundit_items_v2') || '[]');
 }
 function save(items) {
-  localStorage.setItem('foundit_items', JSON.stringify(items));
+  localStorage.setItem('foundit_items_v2', JSON.stringify(items));
 }
 
 // ── SAMPLE DATA ──────────────────────────────────────────
@@ -472,7 +514,7 @@ const SAMPLES = [
     name: 'Blue Steel Water Bottle',
     category: 'Bottle',
     where: 'Basketball Court',
-    when: '2025-07-10',
+    when: '2026-12-01',
     desc: 'Scratched blue steel bottle, "ARJUN" written in marker on the bottom. Found near the bench after evening practice.',
     pin: '1234',
     messages: [],
@@ -485,7 +527,7 @@ const SAMPLES = [
     name: 'School ID Card',
     category: 'ID Card',
     where: 'Library, 2nd Floor',
-    when: '2025-07-11',
+    when: '2026-12-02',
     desc: 'Class 10-B student ID card. Has a small rainbow sticker on the back corner. Very urgently needed for exam entry.',
     pin: '5678',
     messages: [],
@@ -498,7 +540,7 @@ const SAMPLES = [
     name: 'Casio FX-991ES Calculator',
     category: 'Calculator',
     where: 'Science Lab',
-    when: '2025-07-11',
+    when: '2026-12-02',
     desc: 'Black Casio scientific calculator. Has a small green tape strip near the solar panel. Left it during physics lab.',
     pin: '2222',
     messages: [],
@@ -511,9 +553,8 @@ const SAMPLES = [
     name: 'Set of Keys (3 keys)',
     category: 'Keys',
     where: 'Near Main Gate',
-    when: '2025-07-12',
+    when: '2026-12-03',
     desc: 'A bunch of 3 keys on a red heart-shaped keychain. Found lying on the footpath near the colony main gate around 8 AM.',
-    pin: '3333',
     messages: [],
     returned: false,
     createdAt: Date.now() - 86400000 * 0.8,
@@ -524,9 +565,8 @@ const SAMPLES = [
     name: 'Dark Blue Hoodie',
     category: 'Clothing',
     where: 'Canteen / Cafeteria',
-    when: '2025-07-12',
+    when: '2026-12-04',
     desc: 'Navy blue hoodie, size M, says "JUST DO IT" on the back in white. Left it on a chair at lunch. Has my name inside the collar.',
-    pin: '4444',
     messages: [],
     returned: false,
     createdAt: Date.now() - 86400000 * 0.5,
@@ -537,19 +577,32 @@ const SAMPLES = [
     name: 'Black Wireless Earbuds Case',
     category: 'Electronics',
     where: 'Community Park Bench',
-    when: '2025-07-13',
+    when: '2026-12-05',
     desc: 'Small black charging case for wireless earbuds, no brand visible. Found on the park bench near the colony swings. Earbuds still inside.',
     pin: '9999',
     messages: [],
     returned: false,
     createdAt: Date.now() - 86400000 * 0.1,
   },
+  {
+    id: 'sample7',
+    type: 'lost',
+    name: 'Blue Water Bottle',
+    category: 'Bottle',
+    where: 'School Bus Stop',
+    when: '2026-12-04',
+    desc: 'Blue steel bottle with a dent, lost after school.',
+    pin: '1111',
+    messages: [],
+    returned: false,
+    createdAt: Date.now() - 86400000 * 0.3,
+  },
 ];
 
 function initSamples() {
-  if (!localStorage.getItem('foundit_seeded')) {
+  if (!localStorage.getItem('foundit_seeded_v3')) {
     save(SAMPLES);
-    localStorage.setItem('foundit_seeded', '1');
+    localStorage.setItem('foundit_seeded_v3', '1');
   }
 }
 
@@ -560,6 +613,39 @@ let searchQ = '';
 let currentTab = 'board';
 let claimTargetId = null;
 let manageTargetId = null;
+
+// ── MATCH LOGIC ──────────────────────────────────────────
+const STOP_WORDS = new Set(['the','and','with','near','has','was','for','are','its','this','that','from','have','been','into','after','left','very','small','inside','still','about','some']);
+
+function meaningful(text) {
+  return text.toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/)
+    .filter(w => w.length >= 3 && !STOP_WORDS.has(w));
+}
+
+function findMatches(item, allActive) {
+  const oppositeType = item.type === 'lost' ? 'found' : 'lost';
+  const candidates = allActive.filter(i => i.id !== item.id && i.type === oppositeType && i.category === item.category);
+  const itemWords = new Set(meaningful(item.name + ' ' + item.desc));
+  const scored = candidates
+    .map(c => ({ c, score: meaningful(c.name + ' ' + c.desc).filter(w => itemWords.has(w)).length }))
+    .filter(x => x.score >= 1)
+    .sort((a, b) => b.score - a.score);
+  return scored.length ? [scored[0].c] : [];
+}
+
+function scrollToCard(id) {
+  // ensure board tab is active
+  if (currentTab !== 'board') document.querySelector('[data-tab="board"]').click();
+  setTimeout(() => {
+    const el = document.querySelector(`[data-card-id="${id}"]`);
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.remove('match-highlight');
+    void el.offsetWidth; // reflow to restart animation
+    el.classList.add('match-highlight');
+    el.addEventListener('animationend', () => el.classList.remove('match-highlight'), { once: true });
+  }, 150);
+}
 
 // ── RENDER ────────────────────────────────────────────────
 function renderBoard() {
@@ -588,7 +674,7 @@ function renderBoard() {
   if (filtered.length === 0) {
     grid.innerHTML = `<div class="empty-state"><div class="e-icon">🔍</div><p>No items match your search.</p></div>`;
   } else {
-    grid.innerHTML = filtered.map(item => cardHTML(item, false)).join('');
+    grid.innerHTML = filtered.map(item => cardHTML(item, false, active)).join('');
   }
 
   // Returned
@@ -601,7 +687,7 @@ function renderBoard() {
   }
 }
 
-function cardHTML(item, isReturned=false) {
+function cardHTML(item, isReturned=false, allActive=[]) {
   const emoji = EMOJI_MAP[item.category] || '📦';
   const typeBadge = isReturned
     ? `<span class="badge returned">✅ Returned</span>`
@@ -619,10 +705,18 @@ function cardHTML(item, isReturned=false) {
         <button class="action-btn manage-btn" onclick="openManage('${item.id}')">🔑 Manage ${msgCount > 0 ? `<span style="background:var(--teal);color:white;border-radius:50px;padding:1px 7px;font-size:.75rem;margin-left:3px">${msgCount}</span>` : ''}</button>
       </div>`;
 
+  const matches = (!isReturned && allActive.length) ? findMatches(item, allActive) : [];
+  const matchChips = matches.length
+    ? `<div class="match-chips">${matches.map(m =>
+        `<button class="match-chip" onclick="scrollToCard('${m.id}')">🔗 Possible match: ${escHTML(m.name)}</button>`
+      ).join('')}</div>`
+    : '';
+
   return `
-    <div class="card">
+    <div class="card" data-card-id="${item.id}">
+      ${item.photo ? `<img class="card-photo" src="${item.photo}" alt="${escHTML(item.name)}" />` : ''}
       <div class="card-top">
-        <span class="card-emoji">${emoji}</span>
+        ${item.photo ? '' : `<span class="card-emoji">${emoji}</span>`}
         ${typeBadge}
       </div>
       <div class="card-name">${escHTML(item.name)}</div>
@@ -632,6 +726,7 @@ function cardHTML(item, isReturned=false) {
         <span>🏷️ ${escHTML(item.category)}</span>
       </div>
       <div class="card-desc">${escHTML(item.desc)}</div>
+      ${matchChips}
       ${actions}
     </div>`;
 }
@@ -639,6 +734,38 @@ function cardHTML(item, isReturned=false) {
 function escHTML(s) {
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
+
+// ── PHOTO INPUT ───────────────────────────────────────────
+let resizedPhotoDataURL = null;
+
+$('f-photo').addEventListener('change', function() {
+  const file = this.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const MAX = 400;
+      let w = img.width, h = img.height;
+      if (w > MAX) { h = Math.round(h * MAX / w); w = MAX; }
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      resizedPhotoDataURL = canvas.toDataURL('image/jpeg', 0.7);
+      $('photo-preview').src = resizedPhotoDataURL;
+      $('photo-preview-wrap').style.display = '';
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+$('photo-clear').addEventListener('click', function() {
+  resizedPhotoDataURL = null;
+  $('f-photo').value = '';
+  $('photo-preview').src = '';
+  $('photo-preview-wrap').style.display = 'none';
+});
 
 // ── TABS ─────────────────────────────────────────────────
 document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -715,11 +842,17 @@ $('post-form').addEventListener('submit', e => {
     id: uuid(),
     type: selectedType,
     name, category: cat, where, when, desc, pin,
+    photo: resizedPhotoDataURL || null,
     messages: [],
     returned: false,
     createdAt: Date.now(),
   });
-  save(items);
+  try {
+    save(items);
+  } catch(err) {
+    showToast('Photo too large, try a smaller one', 'error');
+    return;
+  }
 
   // reset form
   $('f-name').value  = '';
@@ -728,12 +861,24 @@ $('post-form').addEventListener('submit', e => {
   $('f-when').valueAsDate = new Date();
   $('f-desc').value  = '';
   $('f-pin').value   = '';
+  resizedPhotoDataURL = null;
+  $('f-photo').value = '';
+  $('photo-preview').src = '';
+  $('photo-preview-wrap').style.display = 'none';
   $('type-lost').classList.add('active');
   $('type-found').classList.remove('active');
   selectedType = 'lost';
   $('f-type').value = 'lost';
 
   showToast('✅ Item posted successfully!', 'success');
+
+  // check for matches and show toast
+  const allActive = load().filter(i => !i.returned);
+  const newItem = allActive.find(i => i.createdAt === allActive.reduce((mx,x) => Math.max(mx,x.createdAt),0));
+  if (newItem) {
+    const ms = findMatches(newItem, allActive);
+    if (ms.length) setTimeout(() => showToast(`🎯 Found ${ms.length} possible match${ms.length>1?'es':''}!`), 3200);
+  }
 
   // switch to board
   document.querySelector('[data-tab="board"]').click();
