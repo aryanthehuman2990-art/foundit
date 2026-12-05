@@ -331,6 +331,163 @@
     main { padding: 16px 12px 40px; overflow-x: hidden; }
   }
   @media(max-width:480px){ header h1 { font-size: 1.8rem; } .post-card { padding: 20px 16px; } }
+
+  /* ── MOBILE FIX 360-600px ── */
+  html, body { overflow-x: hidden; }
+  * { min-width: 0; }
+  img, input, select, textarea { max-width: 100%; }
+
+  @media (max-width: 600px) {
+
+    /* ── BASE ── */
+    html, body { overflow-x: hidden; }
+    main { padding: 12px 10px 48px; }
+
+    /* ── HEADER ── */
+    header { padding: 12px 12px 14px; }
+    .header-row { flex-wrap: wrap; justify-content: center; gap: 8px; }
+    header h1 { font-size: 1.5rem; width: 100%; text-align: center; }
+    header h1 span { font-size: .88rem; }
+    #dark-mode-toggle { margin-left: 0; }
+    #hiw-reopen { font-size: .75rem; padding: 5px 10px; }
+
+    /* ── PLACE BAR ── */
+    .place-bar { flex-direction: column; align-items: stretch; padding: 10px 12px; gap: 8px; }
+    .place-bar label { text-align: center; }
+    .place-select { width: 100%; min-width: 0; border-radius: 10px; }
+    .place-add-btn { width: 100%; border-radius: 10px; padding: 10px; min-height: 44px; }
+
+    /* ── STATS STRIP ── */
+    .stats-strip { padding: 8px 10px; font-size: .78rem; white-space: normal; }
+    .stats-strip span { margin: 0 4px; display: inline-block; }
+
+    /* ── HERO ── */
+    #hero { padding: 24px 12px 20px; }
+    .hero-tagline { font-size: 1.35rem; }
+    .hero-pill { font-size: .75rem; padding: 4px 12px; }
+    .hero-btns { flex-direction: column; align-items: stretch; gap: 10px; }
+    .hero-btn { width: 100%; max-width: 100%; padding: 13px; }
+    .hero-stats { font-size: .78rem; white-space: normal; word-break: break-word; }
+
+    /* ── TABS ── */
+    .tabs { gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn { flex: 1 1 calc(50% - 6px); min-width: 0; padding: 10px 8px; font-size: .82rem; min-height: 44px; justify-content: center; border-radius: 12px; }
+    .tab-btn .badge { font-size: .72rem; padding: 1px 6px; }
+
+    /* ── HIW BANNER ── */
+    .hiw-banner { flex-direction: column; align-items: flex-start; padding: 10px 12px; min-height: unset; gap: 8px; }
+    .hiw-pills { gap: 5px; padding: 0; }
+    .hiw-pill { font-size: .75rem; padding: 3px 9px; white-space: normal; }
+    .hiw-actions { width: 100%; justify-content: flex-start; padding: 0; }
+
+    /* ── FILTER BAR ── */
+    .filter-bar-wrap { padding: 8px 0 4px; margin-bottom: 10px; }
+    .filter-bar { gap: 6px; }
+    .filter-btn { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 8px 10px; font-size: .82rem; border-radius: 12px; }
+    .filter-select { width: 100%; min-width: 0; min-height: 44px; border-radius: 12px; padding: 8px 12px; }
+    .search-wrap { width: 100%; min-width: 0; }
+    .search-wrap input { width: 100%; min-height: 44px; border-radius: 12px; }
+
+    /* ── CARDS ── */
+    .cards-grid { grid-template-columns: 1fr; gap: 14px; }
+    .card { width: 100%; border-radius: 14px; }
+    .card-name { font-size: 1.05rem; overflow-wrap: anywhere; }
+    .card-desc { overflow-wrap: anywhere; }
+    .card-chips { gap: 4px; }
+    .card-chip { font-size: .72rem; padding: 3px 8px; overflow-wrap: anywhere; max-width: 100%; }
+    .card-actions { flex-direction: column; gap: 8px; padding: 0 12px 12px; }
+    .action-btn { width: 100%; min-width: 0; min-height: 44px; border-radius: 10px; }
+    .match-chips { padding: 0 12px 8px; }
+    .match-chip { font-size: .75rem; white-space: normal; overflow-wrap: anywhere; border-radius: 10px; }
+    .badge { white-space: nowrap; font-size: .72rem; padding: 3px 9px; }
+    .returned-tag { font-size: .82rem; padding: 10px 12px; }
+
+    /* ── POST FORM ── */
+    .post-card { padding: 16px 12px; }
+    .post-card h2 { font-size: 1.1rem; }
+    .form-grid { grid-template-columns: 1fr !important; gap: 12px; }
+    .form-group.full { grid-column: 1; }
+    .form-group { width: 100%; }
+    label { font-size: .82rem; }
+    input, select, textarea { width: 100%; font-size: .9rem; padding: 10px 11px; min-height: 44px; border-radius: 10px; }
+    textarea { min-height: 72px; }
+    .type-toggle { gap: 8px; }
+    .type-btn { min-height: 44px; font-size: .9rem; }
+    .submit-btn { min-height: 48px; font-size: 1rem; border-radius: 12px; }
+    .post-place-label { font-size: .78rem; padding: 6px 10px; overflow-wrap: anywhere; }
+    .photo-preview-wrap { width: 100%; }
+    .photo-preview { max-width: 100%; border-radius: 10px; }
+
+    /* ── MY CLAIMS TAB ── */
+    .claims-lookup-card { padding: 16px 12px; }
+    .claims-lookup-card h2 { font-size: 1rem; }
+    .claims-lookup-row { flex-direction: column; gap: 8px; }
+    .claims-lookup-row input { width: 100%; min-height: 44px; border-radius: 10px; }
+    .claims-lookup-row button { width: 100%; min-height: 44px; border-radius: 10px; }
+    .claim-thread-card { padding: 16px 12px; }
+    .claim-detail-row { overflow-wrap: anywhere; font-size: .82rem; }
+
+    /* ── CHAT / CLAIM CARDS ── */
+    .claim-card { padding: 12px; }
+    .claim-card-header { flex-wrap: wrap; gap: 6px; }
+    .chat-thread { max-height: 180px; }
+    .chat-msg { max-width: 92%; font-size: .82rem; border-radius: 10px; overflow-wrap: anywhere; }
+    .reply-row { flex-direction: column; gap: 6px; }
+    .reply-row textarea { width: 100%; min-height: 60px; border-radius: 10px; }
+    .reply-btn { width: 100%; min-height: 44px; border-radius: 10px; }
+    .handover-box { font-size: .82rem; overflow-wrap: anywhere; }
+    .handover-code { font-size: 1.3rem; }
+    .safety-note { font-size: .75rem; padding: 8px 10px; overflow-wrap: anywhere; }
+
+    /* ── MODALS ── */
+    .modal-overlay { padding: 12px; align-items: flex-end; }
+    .modal {
+      width: calc(100vw - 24px);
+      max-width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px 14px 20px;
+      border-radius: 16px 16px 10px 10px;
+      transform: translateY(0);
+    }
+    .modal-overlay.open .modal { transform: translateY(0); }
+    .modal-close { position: sticky; top: 0; float: right; z-index: 10; }
+    .modal h3 { font-size: 1rem; padding-right: 36px; overflow-wrap: anywhere; }
+    .modal .form-group { margin-bottom: 12px; }
+    .modal-btn { min-height: 44px; font-size: .95rem; border-radius: 10px; }
+    .claim-code-box { padding: 12px; }
+    .claim-code-val { font-size: 1.6rem; letter-spacing: .15em; }
+
+    /* ── TOUR TOOLTIP ── */
+    .tour-tooltip {
+      width: calc(100vw - 24px) !important;
+      left: 12px !important;
+      right: 12px;
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+    .tour-tooltip p { font-size: .88rem; }
+    .tour-btn { min-height: 40px; font-size: .82rem; padding: 8px 12px; }
+
+    /* ── TOAST ── */
+    .toast {
+      width: calc(100vw - 24px);
+      left: 12px;
+      transform: translateX(0) translateY(80px);
+      white-space: normal;
+      text-align: center;
+      font-size: .85rem;
+      border-radius: 12px;
+    }
+    .toast.show { transform: translateX(0) translateY(0); }
+
+    /* ── SECTION TITLES ── */
+    .section-title { font-size: .95rem; }
+
+    /* ── FOOTER ── */
+    footer { padding: 16px 12px 24px; font-size: .75rem; }
+    footer .footer-warn { font-size: .72rem; white-space: normal; text-align: center; }
+  }
 </style>
 </head>
 <body>
