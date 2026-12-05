@@ -290,11 +290,150 @@
   }
   .card.match-highlight { animation: match-glow 1.4s ease; }
 
+  /* ── GUIDED TOUR ── */
+  .tour-overlay {
+    position: fixed; inset: 0; background: rgba(15,23,42,.7);
+    z-index: 1200; pointer-events: auto;
+    transition: opacity .25s;
+  }
+  .tour-overlay.hidden { opacity: 0; pointer-events: none; }
+  .tour-highlight {
+    position: fixed; border-radius: 10px;
+    box-shadow: 0 0 0 4px var(--teal), 0 0 0 7px rgba(13,148,136,.35), 0 0 32px 6px rgba(13,148,136,.25);
+    z-index: 1300; pointer-events: none;
+    transition: top .3s, left .3s, width .3s, height .3s;
+  }
+  .tour-tooltip {
+    position: fixed; z-index: 1400;
+    background: var(--white); border-radius: 14px;
+    box-shadow: 0 8px 32px rgba(0,0,0,.22);
+    padding: 20px 20px 16px; width: 300px;
+    transition: top .3s, left .3s;
+  }
+  .tour-tooltip .tour-step-label {
+    font-size: .75rem; font-weight: 800; color: var(--teal);
+    text-transform: uppercase; letter-spacing: .4px; margin-bottom: 6px;
+  }
+  .tour-tooltip p { font-size: .92rem; font-weight: 600; color: var(--gray-800); line-height: 1.5; margin-bottom: 14px; }
+  .tour-actions { display: flex; gap: 8px; align-items: center; }
+  .tour-btn {
+    padding: 8px 16px; border-radius: 50px; border: none;
+    font-family: 'Nunito', sans-serif; font-size: .85rem; font-weight: 800;
+    cursor: pointer; transition: background .15s;
+  }
+  .tour-btn.next { background: var(--teal); color: var(--white); flex: 1; }
+  .tour-btn.next:hover { background: var(--teal-d); }
+  .tour-btn.back { background: var(--gray-100); color: var(--gray-600); }
+  .tour-btn.back:hover { background: var(--gray-200); }
+  .tour-btn.skip { background: none; color: var(--gray-400); font-size: .8rem; margin-left: auto; padding: 8px 6px; }
+  .tour-btn.skip:hover { color: var(--gray-600); }
+  @media(max-width:600px){
+    .tour-tooltip { width: calc(100vw - 24px); left: 12px !important; right: 12px; }
+  }
+
+  /* ── HOW IT WORKS BANNER ── */
+  .hiw-banner {
+    background: var(--white); border-radius: var(--radius);
+    border-left: 4px solid var(--teal);
+    box-shadow: var(--shadow);
+    padding: 0 16px; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+    min-height: 52px; flex-wrap: wrap;
+  }
+  .hiw-pills {
+    display: flex; align-items: center; gap: 6px; flex: 1; flex-wrap: wrap;
+    padding: 10px 0;
+  }
+  .hiw-pill {
+    background: var(--gray-50); border: 1.5px solid var(--gray-200);
+    border-radius: 50px; padding: 4px 11px;
+    font-size: .8rem; font-weight: 700; color: var(--gray-700);
+    white-space: nowrap;
+  }
+  .hiw-arrow { color: var(--gray-400); font-size: .8rem; font-weight: 700; }
+  .hiw-actions { display: flex; align-items: center; gap: 6px; padding: 8px 0; }
+  .hiw-tour-btn {
+    padding: 5px 13px; background: var(--teal); color: var(--white);
+    border: none; border-radius: 50px; font-family: 'Nunito', sans-serif;
+    font-size: .8rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+    transition: background .15s;
+  }
+  .hiw-tour-btn:hover { background: var(--teal-d); }
+  .hiw-close-btn {
+    background: none; border: none; color: var(--gray-400); font-size: 1rem;
+    cursor: pointer; padding: 4px 6px; border-radius: 50%; line-height: 1;
+    transition: color .15s;
+  }
+  .hiw-close-btn:hover { color: var(--gray-700); }
+  @media(max-width:600px){
+    .hiw-banner { flex-direction: column; align-items: flex-start; padding: 10px 14px; min-height: unset; }
+    .hiw-actions { width: 100%; padding-top: 0; padding-bottom: 6px; }
+  }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    background: var(--white); border-bottom: 1px solid var(--gray-100);
+    text-align: center; padding: 7px 16px;
+    font-size: .82rem; font-weight: 700; color: var(--gray-600);
+    letter-spacing: .1px;
+  }
+  .stats-strip span { margin: 0 8px; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 22px 16px 28px;
+    font-size: .8rem; font-weight: 600; color: var(--gray-400);
+    border-top: 1px solid var(--gray-100); margin-top: 20px;
+    line-height: 1.7;
+  }
+  footer strong { color: var(--teal); }
+  footer .footer-warn {
+    display: inline-block; margin-top: 4px;
+    background: #fef9c3; color: #854d0e; border-radius: 50px;
+    padding: 2px 10px; font-size: .75rem; font-weight: 700;
+  }
+
+  /* ── CARD FADE-IN ── */
+  @keyframes card-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .card { animation: card-in .25s ease both; }
+  .cards-grid .card:nth-child(1)  { animation-delay: .03s; }
+  .cards-grid .card:nth-child(2)  { animation-delay: .06s; }
+  .cards-grid .card:nth-child(3)  { animation-delay: .09s; }
+  .cards-grid .card:nth-child(4)  { animation-delay: .12s; }
+  .cards-grid .card:nth-child(5)  { animation-delay: .15s; }
+  .cards-grid .card:nth-child(6)  { animation-delay: .18s; }
+  .cards-grid .card:nth-child(n+7){ animation-delay: .20s; }
+
+  /* ── BUTTON HOVER POLISH ── */
+  .tab-btn, .filter-btn, .action-btn, .modal-btn, .submit-btn, .tour-btn, .hiw-tour-btn {
+    transition: background .18s, border-color .18s, color .18s, transform .12s, box-shadow .18s;
+  }
+  .tab-btn:hover, .filter-btn:hover { transform: translateY(-1px); box-shadow: 0 2px 8px rgba(13,148,136,.12); }
+  .action-btn:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(0,0,0,.08); }
+
+  /* ── MOBILE ── */
+  @media(max-width:600px){
+    .tabs { gap: 6px; }
+    .tab-btn { padding: 10px 14px; font-size: .88rem; min-height: 44px; }
+    .filter-bar { gap: 6px; }
+    .filter-btn { min-height: 44px; padding: 8px 14px; }
+    .filter-select { min-height: 44px; }
+    .search-wrap input { min-height: 44px; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .modal { padding: 20px 14px 18px; margin: 0; border-radius: 16px; }
+    .action-btn { min-height: 44px; }
+    .submit-btn { min-height: 44px; }
+    .modal-btn { min-height: 44px; }
+    main { padding: 16px 12px 40px; overflow-x: hidden; }
+  }
+
   /* ── RESPONSIVE ── */
   @media(max-width:480px){
     header h1 { font-size: 1.6rem; }
     .post-card { padding: 20px 16px; }
-    .modal { padding: 22px 18px 20px; }
   }
 </style>
 </head>
@@ -304,8 +443,15 @@
   <div class="header-row">
     <span class="logo-emoji">🔍</span>
     <h1>FoundIt <span>Virtual Lost & Found Board</span></h1>
+    <button id="hiw-reopen" onclick="showHIW()" style="background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.4);color:#fff;border-radius:50px;padding:5px 13px;font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:800;cursor:pointer;margin-left:10px;white-space:nowrap;">❓ How it works</button>
   </div>
 </header>
+
+<div class="stats-strip" id="stats-strip">
+  <span>📦 <span id="stat-active">0</span> active</span> •
+  <span>🎉 <span id="stat-returned">0</span> reunited</span> •
+  <span>🔗 <span id="stat-matches">0</span> possible matches</span>
+</div>
 
 <main>
   <!-- TABS -->
@@ -317,6 +463,19 @@
 
   <!-- ── BOARD TAB ── -->
   <div id="tab-board">
+    <div id="hiw-banner" class="hiw-banner" style="display:none">
+      <div class="hiw-pills">
+        <span class="hiw-pill">📝 Post it</span>
+        <span class="hiw-arrow">→</span>
+        <span class="hiw-pill">💬 Message privately</span>
+        <span class="hiw-arrow">→</span>
+        <span class="hiw-pill">✅ Mark returned</span>
+      </div>
+      <div class="hiw-actions">
+        <button class="hiw-tour-btn" onclick="startTour()">🎯 Take the tour</button>
+        <button class="hiw-close-btn" onclick="dismissHIW()" title="Dismiss">✕</button>
+      </div>
+    </div>
     <div class="filter-bar">
       <button class="filter-btn active" data-filter="all">All</button>
       <button class="filter-btn lost-btn" data-filter="lost">🟠 Lost</button>
@@ -415,6 +574,19 @@
     <div class="cards-grid" id="returned-cards"></div>
   </div>
 </main>
+
+<!-- ── GUIDED TOUR ── -->
+<div class="tour-overlay hidden" id="tour-overlay"></div>
+<div class="tour-highlight" id="tour-highlight" style="display:none"></div>
+<div class="tour-tooltip" id="tour-tooltip" style="display:none">
+  <div class="tour-step-label" id="tour-step-label"></div>
+  <p id="tour-text"></p>
+  <div class="tour-actions">
+    <button class="tour-btn back" id="tour-back">Back</button>
+    <button class="tour-btn next" id="tour-next">Next</button>
+    <button class="tour-btn skip" id="tour-skip">Skip</button>
+  </div>
+</div>
 
 <!-- ── CLAIM MODAL ── -->
 <div class="modal-overlay" id="claim-modal">
@@ -655,6 +827,12 @@ function renderBoard() {
 
   $('active-count').textContent = active.length;
   $('returned-count').textContent = returned.length;
+
+  // stats strip
+  const totalMatches = active.reduce((sum, item) => sum + findMatches(item, active).length, 0);
+  $('stat-active').textContent   = active.length;
+  $('stat-returned').textContent = returned.length;
+  $('stat-matches').textContent  = totalMatches;
 
   // Active
   let filtered = active;
@@ -1000,9 +1178,136 @@ $('mark-returned').addEventListener('click', () => {
   setTimeout(() => document.querySelector('[data-tab="returned"]').click(), 400);
 });
 
+// ── GUIDED TOUR ───────────────────────────────────────────
+const TOUR_KEY = 'foundit_tour_done';
+let tourStep = 0;
+let tourActive = false;
+
+function getTourSteps() {
+  const steps = [
+    { sel: () => document.querySelector('.tabs'),       text: 'Switch between the board, posting, and returned items.' },
+    { sel: () => document.querySelector('.filter-bar'), text: 'Filter by Lost or Found, pick a category, or search.' },
+    { sel: () => document.querySelector('.claim-btn'),  text: 'Tap here to message the poster privately. No phone numbers shared!' },
+    { sel: () => document.querySelector('.match-chip'), text: 'We auto-suggest matching lost & found items.', optional: true },
+    { sel: () => document.querySelector('[data-tab="post"]'), text: 'Lost or found something? Post it here with a photo and a secret PIN.' },
+  ];
+  return steps;
+}
+
+function startTour() {
+  // ensure board tab is visible so elements exist
+  if (currentTab !== 'board') document.querySelector('[data-tab="board"]').click();
+  tourStep = 0;
+  tourActive = true;
+  $('tour-overlay').classList.remove('hidden');
+  showTourStep();
+}
+
+function endTour() {
+  tourActive = false;
+  $('tour-overlay').classList.add('hidden');
+  $('tour-highlight').style.display = 'none';
+  $('tour-tooltip').style.display = 'none';
+  localStorage.setItem(TOUR_KEY, '1');
+}
+
+function showTourStep() {
+  const steps = getTourSteps();
+  // skip optional steps where element doesn't exist
+  while (tourStep < steps.length && steps[tourStep].optional && !steps[tourStep].sel()) {
+    tourStep++;
+  }
+  if (tourStep >= steps.length) { endTour(); return; }
+
+  const step = steps[tourStep];
+  const el = step.sel();
+  if (!el) { tourStep++; showTourStep(); return; }
+
+  // scroll element into view then position
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(() => positionTour(el, steps), 320);
+
+  // update text
+  const visibleSteps = steps.filter((s, i) => !(s.optional && !s.sel()) || i === tourStep);
+  const displayNum = tourStep + 1;
+  const totalNum = steps.filter(s => !(s.optional && !s.sel())).length;
+  $('tour-step-label').textContent = `Step ${displayNum} of ${totalNum}`;
+  $('tour-text').textContent = step.text;
+  $('tour-next').textContent = tourStep === steps.length - 1 || isLastVisible(steps) ? "Let's go! 🚀" : 'Next';
+  $('tour-back').style.visibility = tourStep === 0 ? 'hidden' : '';
+  $('tour-highlight').style.display = '';
+  $('tour-tooltip').style.display = '';
+}
+
+function isLastVisible(steps) {
+  for (let i = tourStep + 1; i < steps.length; i++) {
+    if (!steps[i].optional || steps[i].sel()) return false;
+  }
+  return true;
+}
+
+function positionTour(el, steps) {
+  const r = el.getBoundingClientRect();
+  const hl = $('tour-highlight');
+  const tt = $('tour-tooltip');
+  const PAD = 6;
+
+  hl.style.top    = (r.top  - PAD) + 'px';
+  hl.style.left   = (r.left - PAD) + 'px';
+  hl.style.width  = (r.width  + PAD * 2) + 'px';
+  hl.style.height = (r.height + PAD * 2) + 'px';
+
+  const TT_W = Math.min(300, window.innerWidth - 24);
+  const TT_GAP = 14;
+  let top, left;
+
+  // prefer below, else above
+  if (r.bottom + TT_GAP + 20 < window.innerHeight) {
+    top = r.bottom + TT_GAP;
+  } else {
+    top = r.top - TT_GAP - tt.offsetHeight;
+    if (top < 8) top = r.bottom + TT_GAP;
+  }
+  // horizontal: align to element left, clamp to viewport
+  left = r.left;
+  if (left + TT_W > window.innerWidth - 8) left = window.innerWidth - TT_W - 8;
+  if (left < 8) left = 8;
+  // on narrow screens override via CSS; just set left=12
+  if (window.innerWidth <= 600) { left = 12; }
+
+  tt.style.top  = top  + 'px';
+  tt.style.left = left + 'px';
+  tt.style.width = TT_W + 'px';
+}
+
+$('tour-next').addEventListener('click', () => {
+  tourStep++;
+  showTourStep();
+});
+$('tour-back').addEventListener('click', () => {
+  if (tourStep > 0) { tourStep--; showTourStep(); }
+});
+$('tour-skip').addEventListener('click', endTour);
+$('tour-overlay').addEventListener('click', endTour);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && tourActive) endTour(); });
+
+// ── HOW IT WORKS ─────────────────────────────────────────
+function showHIW() { $('hiw-banner').style.display = ''; }
+function dismissHIW() {
+  $('hiw-banner').style.display = 'none';
+  localStorage.setItem('foundit_hiw_seen', '1');
+}
+if (!localStorage.getItem('foundit_hiw_seen')) showHIW();
+
 // ── INIT ──────────────────────────────────────────────────
 initSamples();
 renderBoard();
+if (!localStorage.getItem(TOUR_KEY)) setTimeout(startTour, 600);
 </script>
+<footer>
+  <strong>FoundIt</strong> • Helping our school &amp; colony get their things back 💚<br/>
+  <span class="footer-warn">⚠️ Never share your phone number or address</span>
+</footer>
+
 </body>
 </html>
