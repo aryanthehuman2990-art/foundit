@@ -4,18 +4,18 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>FoundIt – Virtual Lost & Found Board</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --teal:    #0d9488;
-    --teal-d:  #0f766e;
-    --teal-l:  #ccfbf1;
-    --orange:  #f97316;
-    --orange-l:#fff7ed;
-    --green:   #16a34a;
-    --green-l: #dcfce7;
+    --navy:    #1e293b;
+    --yellow:  #facc15;
+    --yellow-l:#fef9c3;
+    --coral:   #f43f5e;
+    --coral-l: #ffe4e6;
+    --emerald: #10b981;
+    --emerald-l:#d1fae5;
     --gray-50: #f8fafc;
     --gray-100:#f1f5f9;
     --gray-200:#e2e8f0;
@@ -24,18 +24,20 @@
     --gray-800:#1e293b;
     --white:   #ffffff;
     --radius:  14px;
-    --shadow:  0 2px 16px rgba(13,148,136,.10), 0 1px 4px rgba(0,0,0,.06);
-    --shadow-lg:0 8px 32px rgba(13,148,136,.15), 0 2px 8px rgba(0,0,0,.08);
+    --shadow:  0 2px 16px rgba(30,41,59,.08), 0 1px 4px rgba(0,0,0,.06);
+    --shadow-lg:0 8px 32px rgba(30,41,59,.14), 0 2px 8px rgba(0,0,0,.08);
   }
 
   body { font-family: 'Nunito', sans-serif; background: var(--gray-50); color: var(--gray-800); min-height: 100vh; }
 
   /* ── HEADER ── */
-  header { background: linear-gradient(135deg, var(--teal) 0%, #0891b2 100%); color: var(--white); padding: 18px 24px 20px; text-align: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(13,148,136,.3); }
-  header h1 { font-size: 2rem; font-weight: 900; letter-spacing: -0.5px; }
-  header h1 span { opacity: .85; font-weight: 400; font-size: 1.1rem; display: block; margin-top: 2px; }
+  header { background: var(--navy); color: var(--white); padding: 18px 24px 20px; text-align: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(30,41,59,.3); }
+  header h1 { font-family: 'Fredoka', sans-serif; font-size: 2.2rem; font-weight: 700; letter-spacing: -0.5px; }
+  header h1 span { opacity: .75; font-family: 'Nunito', sans-serif; font-weight: 400; font-size: 1rem; display: block; margin-top: 2px; }
   .header-row { display: flex; align-items: center; justify-content: center; gap: 10px; }
   .logo-emoji { font-size: 2.2rem; }
+  #dark-mode-toggle { background: rgba(255,255,255,.18); border: 1.5px solid rgba(255,255,255,.4); color: #fff; border-radius: 50%; width: 36px; height: 36px; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; margin-left: 8px; transition: background .15s; }
+  #dark-mode-toggle:hover { background: rgba(255,255,255,.28); }
 
   /* ── MAIN LAYOUT ── */
   main { max-width: 960px; margin: 0 auto; padding: 24px 16px 60px; }
@@ -43,66 +45,75 @@
   /* ── TABS ── */
   .tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
   .tab-btn { padding: 10px 22px; border-radius: 50px; border: 2px solid var(--gray-200); background: var(--white); font-family: 'Nunito', sans-serif; font-size: .95rem; font-weight: 700; cursor: pointer; transition: all .18s; display: flex; align-items: center; gap: 6px; color: var(--gray-600); }
-  .tab-btn:hover { border-color: var(--teal); color: var(--teal); }
-  .tab-btn.active { background: var(--teal); border-color: var(--teal); color: var(--white); }
+  .tab-btn:hover { border-color: var(--navy); color: var(--navy); }
+  .tab-btn.active { background: var(--navy); border-color: var(--navy); color: var(--white); }
   .tab-btn .badge { background: rgba(255,255,255,.25); color: inherit; border-radius: 50px; padding: 1px 8px; font-size: .8rem; font-weight: 800; }
   .tab-btn:not(.active) .badge { background: var(--gray-100); color: var(--gray-600); }
 
   /* ── POST FORM CARD ── */
   .post-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px 28px 24px; margin-bottom: 28px; }
-  .post-card h2 { font-size: 1.25rem; font-weight: 800; margin-bottom: 20px; color: var(--teal); }
+  .post-card h2 { font-family: 'Fredoka', sans-serif; font-size: 1.25rem; font-weight: 600; margin-bottom: 20px; color: var(--navy); }
   .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   @media(max-width:580px){ .form-grid { grid-template-columns: 1fr; } }
   .form-group { display: flex; flex-direction: column; gap: 5px; }
   .form-group.full { grid-column: 1 / -1; }
   label { font-size: .85rem; font-weight: 700; color: var(--gray-600); }
   input, select, textarea { border: 2px solid var(--gray-200); border-radius: 10px; padding: 10px 13px; font-family: 'Nunito', sans-serif; font-size: .95rem; color: var(--gray-800); background: var(--gray-50); transition: border-color .15s, box-shadow .15s; outline: none; }
-  input:focus, select:focus, textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13,148,136,.12); background: var(--white); }
+  input:focus, select:focus, textarea:focus { border-color: var(--yellow); box-shadow: 0 0 0 3px rgba(250,204,21,.18); background: var(--white); }
   textarea { resize: vertical; min-height: 72px; }
   .type-toggle { display: flex; gap: 10px; }
   .type-btn { flex: 1; padding: 10px; border-radius: 10px; border: 2px solid var(--gray-200); font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 800; cursor: pointer; transition: all .18s; background: var(--gray-50); }
-  .type-btn.lost.active  { background: var(--orange-l); border-color: var(--orange); color: var(--orange); }
-  .type-btn.found.active { background: var(--green-l);  border-color: var(--green);  color: var(--green); }
+  .type-btn.lost.active  { background: var(--coral-l); border-color: var(--coral); color: var(--coral); }
+  .type-btn.found.active { background: var(--emerald-l); border-color: var(--emerald); color: var(--emerald); }
   .type-btn:not(.active):hover { border-color: var(--gray-400); }
-  .submit-btn { width: 100%; margin-top: 6px; padding: 13px; border-radius: 10px; background: var(--teal); color: var(--white); border: none; font-family: 'Nunito', sans-serif; font-size: 1.05rem; font-weight: 800; cursor: pointer; transition: background .18s, transform .1s; }
-  .submit-btn:hover { background: var(--teal-d); transform: translateY(-1px); }
+  .submit-btn { width: 100%; margin-top: 6px; padding: 13px; border-radius: 10px; background: var(--yellow); color: var(--navy); border: none; font-family: 'Nunito', sans-serif; font-size: 1.05rem; font-weight: 800; cursor: pointer; transition: background .18s, transform .1s; }
+  .submit-btn:hover { background: #eab308; transform: translateY(-1px); }
   .submit-btn:active { transform: translateY(0); }
   .error-msg { color: #dc2626; font-size: .82rem; font-weight: 600; margin-top: 2px; }
   .pin-hint { font-size: .78rem; color: var(--gray-400); margin-top: 2px; }
   .field-hint { font-size: .78rem; color: var(--gray-400); margin-top: 2px; }
 
   /* ── FILTER BAR ── */
-  .filter-bar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
+  .filter-bar-wrap { position: sticky; top: 0; z-index: 90; background: var(--gray-50); padding: 10px 0 6px; margin-bottom: 14px; }
+  .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
   .filter-btn { padding: 8px 18px; border-radius: 50px; border: 2px solid var(--gray-200); background: var(--white); font-family: 'Nunito', sans-serif; font-size: .88rem; font-weight: 700; cursor: pointer; transition: all .15s; color: var(--gray-600); }
-  .filter-btn:hover { border-color: var(--teal); color: var(--teal); }
-  .filter-btn.active { background: var(--teal); border-color: var(--teal); color: var(--white); }
-  .filter-btn.lost-btn.active  { background: var(--orange); border-color: var(--orange); }
-  .filter-btn.found-btn.active { background: var(--green);  border-color: var(--green); }
+  .filter-btn:hover { border-color: var(--navy); color: var(--navy); }
+  .filter-btn.active { background: var(--navy); border-color: var(--navy); color: var(--white); }
+  .filter-btn.lost-btn.active  { background: var(--coral); border-color: var(--coral); color: var(--white); }
+  .filter-btn.found-btn.active { background: var(--emerald); border-color: var(--emerald); color: var(--white); }
   .filter-select { padding: 8px 13px; border-radius: 50px; border: 2px solid var(--gray-200); font-family: 'Nunito', sans-serif; font-size: .88rem; font-weight: 700; color: var(--gray-600); background: var(--white); cursor: pointer; transition: border-color .15s; }
-  .filter-select:focus { border-color: var(--teal); outline: none; }
+  .filter-select:focus { border-color: var(--yellow); outline: none; }
   .search-wrap { flex: 1; min-width: 180px; position: relative; }
   .search-wrap input { width: 100%; padding: 8px 13px 8px 36px; border-radius: 50px; border: 2px solid var(--gray-200); background: var(--white); font-size: .88rem; }
   .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 1rem; pointer-events: none; }
 
-  /* ── CARDS ── */
+  /* ── CARDS (Luggage Tag style) ── */
   .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
-  .card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 20px 16px; display: flex; flex-direction: column; gap: 10px; transition: box-shadow .18s, transform .18s; }
-  .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
-  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-  .card-emoji { font-size: 2.2rem; line-height: 1; }
-  .badge { padding: 4px 12px; border-radius: 50px; font-size: .78rem; font-weight: 800; letter-spacing: .3px; white-space: nowrap; }
-  .badge.lost  { background: var(--orange-l); color: var(--orange); }
-  .badge.found { background: var(--green-l);  color: var(--green); }
-  .badge.returned { background: #ede9fe; color: #7c3aed; }
-  .card-name { font-size: 1.1rem; font-weight: 800; line-height: 1.3; }
-  .card-meta { font-size: .82rem; color: var(--gray-600); display: flex; flex-direction: column; gap: 3px; }
-  .card-meta span { display: flex; align-items: center; gap: 5px; }
-  .card-desc { font-size: .88rem; color: var(--gray-600); line-height: 1.5; }
-  .card-actions { display: flex; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
-  .action-btn { flex: 1; padding: 9px 10px; border-radius: 9px; border: none; font-family: 'Nunito', sans-serif; font-size: .85rem; font-weight: 800; cursor: pointer; transition: all .15s; min-width: 110px; }
+  .card { background: var(--white); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; transition: box-shadow .18s, transform .18s; cursor: pointer; position: relative; }
+  .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+  .card-strip { height: 8px; width: 100%; }
+  .card-strip.lost    { background: var(--coral); }
+  .card-strip.found   { background: var(--emerald); }
+  .card-strip.returned { background: #7c3aed; }
+  .card-hole { position: absolute; top: 16px; left: 16px; width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid var(--gray-200); background: var(--gray-50); z-index: 2; }
+  .card-body { padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .card-photo { width: 100%; height: 160px; object-fit: contain; display: block; background: var(--gray-50); }
+  .card-emoji-big { font-size: 3rem; text-align: center; padding: 16px 0 4px; }
+  .card-name { font-family: 'Fredoka', sans-serif; font-size: 1.15rem; font-weight: 600; color: var(--gray-800); line-height: 1.3; }
+  .card-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .card-chip { background: var(--gray-100); border-radius: 50px; padding: 3px 10px; font-size: .75rem; font-weight: 700; color: var(--gray-600); display: flex; align-items: center; gap: 3px; }
+  .card-desc { font-size: .84rem; color: var(--gray-600); line-height: 1.5; }
+  .card-actions { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 16px 14px; }
+  .action-btn { flex: 1; padding: 10px; border-radius: 9px; border: none; font-family: 'Nunito', sans-serif; font-size: .85rem; font-weight: 800; cursor: pointer; transition: all .15s; min-width: 110px; min-height: 44px; }
   .manage-btn { background: var(--gray-100); color: var(--gray-600); }
   .manage-btn:hover { background: var(--gray-200); }
-  .returned-tag { text-align: center; padding: 8px; border-radius: 9px; background: #ede9fe; color: #7c3aed; font-weight: 800; font-size: .88rem; }
+  .returned-tag { text-align: center; padding: 8px 16px 14px; background: #ede9fe; color: #7c3aed; font-weight: 800; font-size: .88rem; }
+
+  /* ── BADGE ── */
+  .badge { padding: 4px 12px; border-radius: 50px; font-size: .78rem; font-weight: 800; letter-spacing: .3px; white-space: nowrap; }
+  .badge.lost     { background: var(--coral-l); color: var(--coral); }
+  .badge.found    { background: var(--emerald-l); color: var(--emerald); }
+  .badge.returned { background: #ede9fe; color: #7c3aed; }
 
   /* ── EMPTY STATE ── */
   .empty-state { text-align: center; padding: 60px 20px; color: var(--gray-400); grid-column: 1 / -1; }
@@ -114,23 +125,23 @@
   .modal-overlay.open { opacity: 1; pointer-events: auto; }
   .modal { background: var(--white); border-radius: 18px; box-shadow: var(--shadow-lg); width: 100%; max-width: 480px; padding: 28px 28px 24px; transform: translateY(20px); transition: transform .2s; max-height: 90vh; overflow-y: auto; }
   .modal-overlay.open .modal { transform: translateY(0); }
-  .modal h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 16px; color: var(--teal); }
+  .modal h3 { font-family: 'Fredoka', sans-serif; font-size: 1.15rem; font-weight: 600; margin-bottom: 16px; color: var(--navy); }
   .modal-close { float: right; background: var(--gray-100); border: none; border-radius: 50%; width: 30px; height: 30px; font-size: 1.1rem; cursor: pointer; line-height: 30px; text-align: center; color: var(--gray-600); margin-left: 8px; }
   .modal-close:hover { background: var(--gray-200); }
   .modal .form-group { margin-bottom: 14px; }
   .modal-btn { width: 100%; padding: 12px; border-radius: 10px; border: none; font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 800; cursor: pointer; transition: all .15s; margin-top: 4px; }
-  .modal-btn.primary { background: var(--teal); color: var(--white); }
-  .modal-btn.primary:hover { background: var(--teal-d); }
+  .modal-btn.primary { background: var(--yellow); color: var(--navy); }
+  .modal-btn.primary:hover { background: #eab308; }
   .modal-btn.danger { background: #fee2e2; color: #dc2626; }
   .modal-btn.danger:hover { background: #fecaca; }
-  .modal-btn.success { background: var(--green-l); color: var(--green); }
-  .modal-btn.success:hover { background: #bbf7d0; }
+  .modal-btn.success { background: var(--emerald-l); color: var(--emerald); }
+  .modal-btn.success:hover { background: #a7f3d0; }
   .modal-btn.secondary { background: var(--gray-100); color: var(--gray-600); }
   .modal-btn.secondary:hover { background: var(--gray-200); }
 
   /* ── CLAIM CODE BOX ── */
-  .claim-code-box { text-align:center; background:var(--teal-l); border-radius:12px; padding:16px; margin:12px 0; }
-  .claim-code-val { font-size:2rem; font-weight:900; letter-spacing:.2em; color:var(--teal); display:block; }
+  .claim-code-box { text-align:center; background:var(--yellow-l); border-radius:12px; padding:16px; margin:12px 0; }
+  .claim-code-val { font-size:2rem; font-weight:900; letter-spacing:.2em; color:var(--navy); display:block; }
 
   /* ── SAFETY NOTE ── */
   .safety-note { background:#fef9c3; border:1.5px solid #fde68a; border-radius:10px; padding:10px 12px; font-size:.8rem; font-weight:700; color:#854d0e; margin:10px 0; }
@@ -140,29 +151,29 @@
   .claim-card-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
   .status-badge { padding:3px 10px; border-radius:50px; font-size:.75rem; font-weight:800; }
   .status-badge.pending  { background:var(--gray-100); color:var(--gray-600); }
-  .status-badge.approved { background:var(--green-l); color:var(--green); }
+  .status-badge.approved { background:var(--emerald-l); color:var(--emerald); }
   .status-badge.rejected { background:#fee2e2; color:#dc2626; }
 
   /* ── CHAT THREAD ── */
   .chat-thread { display:flex; flex-direction:column; gap:6px; max-height:200px; overflow-y:auto; margin:10px 0; }
   .chat-msg { padding:8px 12px; border-radius:10px; font-size:.85rem; max-width:85%; }
-  .chat-msg.claimer { background:var(--teal-l); color:var(--teal-d); align-self:flex-end; }
+  .chat-msg.claimer { background:var(--yellow-l); color:var(--navy); align-self:flex-end; }
   .chat-msg.poster  { background:var(--gray-100); color:var(--gray-800); align-self:flex-start; }
   .chat-msg .chat-time { font-size:.7rem; color:var(--gray-400); margin-top:2px; }
 
   /* ── HANDOVER BOX ── */
-  .handover-box { background:var(--green-l); border:1.5px solid #86efac; border-radius:10px; padding:12px; margin-top:8px; font-size:.88rem; }
-  .handover-code { font-size:1.5rem; font-weight:900; color:var(--green); letter-spacing:.15em; }
+  .handover-box { background:var(--emerald-l); border:1.5px solid #6ee7b7; border-radius:10px; padding:12px; margin-top:8px; font-size:.88rem; }
+  .handover-code { font-size:1.5rem; font-weight:900; color:var(--emerald); letter-spacing:.15em; }
 
   /* ── REPLY ROW ── */
   .reply-row { display:flex; gap:8px; margin-top:8px; }
   .reply-row textarea { flex:1; min-height:52px; resize:none; border-radius:10px; border:2px solid var(--gray-200); padding:8px; font-family:'Nunito',sans-serif; font-size:.88rem; }
-  .reply-btn { padding:8px 14px; background:var(--teal); color:#fff; border:none; border-radius:10px; font-family:'Nunito',sans-serif; font-weight:800; cursor:pointer; align-self:flex-end; }
+  .reply-btn { padding:8px 14px; background:var(--yellow); color:var(--navy); border:none; border-radius:10px; font-family:'Nunito',sans-serif; font-weight:800; cursor:pointer; align-self:flex-end; }
 
   /* ── MESSAGES LIST (legacy) ── */
   .msg-list { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
-  .msg-item { background: var(--gray-50); border-radius: 10px; padding: 12px 14px; border-left: 3px solid var(--teal); }
-  .msg-nick { font-weight: 800; font-size: .88rem; color: var(--teal-d); }
+  .msg-item { background: var(--gray-50); border-radius: 10px; padding: 12px 14px; border-left: 3px solid var(--navy); }
+  .msg-nick { font-weight: 800; font-size: .88rem; color: var(--navy); }
   .msg-text { font-size: .88rem; color: var(--gray-800); margin-top: 3px; line-height: 1.5; }
   .msg-time { font-size: .75rem; color: var(--gray-400); margin-top: 4px; }
   .no-msgs { text-align: center; color: var(--gray-400); font-size: .9rem; padding: 16px 0; }
@@ -170,14 +181,13 @@
   /* ── TOAST ── */
   .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--gray-800); color: var(--white); padding: 12px 24px; border-radius: 50px; font-weight: 700; font-size: .9rem; z-index: 9999; transition: transform .3s cubic-bezier(.34,1.56,.64,1); white-space: nowrap; box-shadow: 0 4px 20px rgba(0,0,0,.2); }
   .toast.show { transform: translateX(-50%) translateY(0); }
-  .toast.success { background: var(--green); }
+  .toast.success { background: var(--emerald); }
   .toast.error   { background: #dc2626; }
 
   /* ── RETURNED TAB ── */
   .section-title { font-size: 1.1rem; font-weight: 800; color: var(--gray-600); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--gray-100); }
 
-  /* ── PHOTO ── */
-  .card-photo { width: 100%; height: 180px; object-fit: contain; border-radius: 10px; display: block; background: #f1f5f9; }
+  /* ── PHOTO PREVIEW ── */
   .photo-preview-wrap { position: relative; display: inline-block; width: 100%; }
   .photo-preview { width: 100%; max-height: 160px; object-fit: cover; border-radius: 10px; display: block; margin-top: 6px; border: 2px solid var(--gray-200); }
   .photo-clear { position: absolute; top: 10px; right: 6px; background: rgba(0,0,0,.55); color: #fff; border: none; border-radius: 50%; width: 24px; height: 24px; font-size: .8rem; cursor: pointer; line-height: 24px; text-align: center; }
@@ -192,14 +202,14 @@
   /* ── GUIDED TOUR ── */
   .tour-overlay { position: fixed; inset: 0; background: rgba(15,23,42,.7); z-index: 1200; pointer-events: auto; transition: opacity .25s; }
   .tour-overlay.hidden { opacity: 0; pointer-events: none; }
-  .tour-highlight { position: fixed; border-radius: 10px; box-shadow: 0 0 0 4px var(--teal), 0 0 0 7px rgba(13,148,136,.35), 0 0 32px 6px rgba(13,148,136,.25); z-index: 1300; pointer-events: none; transition: top .3s, left .3s, width .3s, height .3s; }
+  .tour-highlight { position: fixed; border-radius: 10px; box-shadow: 0 0 0 4px var(--navy), 0 0 0 7px rgba(30,41,59,.2), 0 0 32px 6px rgba(30,41,59,.15); z-index: 1300; pointer-events: none; transition: top .3s, left .3s, width .3s, height .3s; }
   .tour-tooltip { position: fixed; z-index: 1400; background: var(--white); border-radius: 14px; box-shadow: 0 8px 32px rgba(0,0,0,.22); padding: 20px 20px 16px; width: 300px; transition: top .3s, left .3s; }
-  .tour-tooltip .tour-step-label { font-size: .75rem; font-weight: 800; color: var(--teal); text-transform: uppercase; letter-spacing: .4px; margin-bottom: 6px; }
+  .tour-tooltip .tour-step-label { font-size: .75rem; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: .4px; margin-bottom: 6px; }
   .tour-tooltip p { font-size: .92rem; font-weight: 600; color: var(--gray-800); line-height: 1.5; margin-bottom: 14px; }
   .tour-actions { display: flex; gap: 8px; align-items: center; }
   .tour-btn { padding: 8px 16px; border-radius: 50px; border: none; font-family: 'Nunito', sans-serif; font-size: .85rem; font-weight: 800; cursor: pointer; transition: background .15s; }
-  .tour-btn.next { background: var(--teal); color: var(--white); flex: 1; }
-  .tour-btn.next:hover { background: var(--teal-d); }
+  .tour-btn.next { background: var(--yellow); color: var(--navy); flex: 1; }
+  .tour-btn.next:hover { background: #eab308; }
   .tour-btn.back { background: var(--gray-100); color: var(--gray-600); }
   .tour-btn.back:hover { background: var(--gray-200); }
   .tour-btn.skip { background: none; color: var(--gray-400); font-size: .8rem; margin-left: auto; padding: 8px 6px; }
@@ -207,34 +217,58 @@
   @media(max-width:600px){ .tour-tooltip { width: calc(100vw - 24px); left: 12px !important; right: 12px; } }
 
   /* ── HOW IT WORKS BANNER ── */
-  .hiw-banner { background: var(--white); border-radius: var(--radius); border-left: 4px solid var(--teal); box-shadow: var(--shadow); padding: 0 16px; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; min-height: 52px; flex-wrap: wrap; }
+  .hiw-banner { background: var(--white); border-radius: var(--radius); border-left: 4px solid var(--yellow); box-shadow: var(--shadow); padding: 0 16px; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; min-height: 52px; flex-wrap: wrap; }
   .hiw-pills { display: flex; align-items: center; gap: 6px; flex: 1; flex-wrap: wrap; padding: 10px 0; }
-  .hiw-pill { background: var(--gray-50); border: 1.5px solid var(--gray-200); border-radius: 50px; padding: 4px 11px; font-size: .8rem; font-weight: 700; color: var(--gray-700); white-space: nowrap; }
+  .hiw-pill { background: var(--gray-50); border: 1.5px solid var(--gray-200); border-radius: 50px; padding: 4px 11px; font-size: .8rem; font-weight: 700; color: var(--gray-600); white-space: nowrap; }
   .hiw-arrow { color: var(--gray-400); font-size: .8rem; font-weight: 700; }
   .hiw-actions { display: flex; align-items: center; gap: 6px; padding: 8px 0; }
-  .hiw-tour-btn { padding: 5px 13px; background: var(--teal); color: var(--white); border: none; border-radius: 50px; font-family: 'Nunito', sans-serif; font-size: .8rem; font-weight: 800; cursor: pointer; white-space: nowrap; transition: background .15s; }
-  .hiw-tour-btn:hover { background: var(--teal-d); }
+  .hiw-tour-btn { padding: 5px 13px; background: var(--yellow); color: var(--navy); border: none; border-radius: 50px; font-family: 'Nunito', sans-serif; font-size: .8rem; font-weight: 800; cursor: pointer; white-space: nowrap; transition: background .15s; }
+  .hiw-tour-btn:hover { background: #eab308; }
   .hiw-close-btn { background: none; border: none; color: var(--gray-400); font-size: 1rem; cursor: pointer; padding: 4px 6px; border-radius: 50%; line-height: 1; transition: color .15s; }
-  .hiw-close-btn:hover { color: var(--gray-700); }
+  .hiw-close-btn:hover { color: var(--gray-600); }
   @media(max-width:600px){ .hiw-banner { flex-direction: column; align-items: flex-start; padding: 10px 14px; min-height: unset; } .hiw-actions { width: 100%; padding-top: 0; padding-bottom: 6px; } }
 
   /* ── PLACE PICKER ── */
-  .place-bar { background: var(--teal-d); padding: 8px 20px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .place-bar { background: #0f172a; padding: 8px 20px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
   .place-bar label { color: rgba(255,255,255,.85); font-size: .82rem; font-weight: 700; white-space: nowrap; }
-  .place-select { padding: 6px 12px; border-radius: 50px; border: none; font-family: 'Nunito', sans-serif; font-size: .88rem; font-weight: 700; background: rgba(255,255,255,.18); color: #fff; cursor: pointer; min-width: 200px; }
-  .place-select option { background: #0f766e; color: #fff; }
-  .place-add-btn { padding: 6px 14px; border-radius: 50px; background: rgba(255,255,255,.18); border: 1.5px solid rgba(255,255,255,.35); color: #fff; font-family: 'Nunito', sans-serif; font-size: .82rem; font-weight: 800; cursor: pointer; white-space: nowrap; transition: background .15s; }
-  .place-add-btn:hover { background: rgba(255,255,255,.28); }
-  .post-place-label { font-size: .82rem; font-weight: 700; color: var(--teal); background: var(--teal-l); border-radius: 8px; padding: 7px 12px; margin-bottom: 4px; }
+  .place-select { background: #fff; color: var(--navy); border: 2px solid rgba(255,255,255,.3); border-radius: 50px; padding: 6px 12px; font-family: 'Nunito', sans-serif; font-size: .88rem; font-weight: 700; cursor: pointer; min-width: 200px; }
+  .place-select option, .place-select optgroup { background: #fff; color: var(--navy); }
+  .place-add-btn { padding: 6px 14px; border-radius: 50px; background: var(--yellow); border: none; color: var(--navy); font-family: 'Nunito', sans-serif; font-size: .82rem; font-weight: 800; cursor: pointer; white-space: nowrap; transition: background .15s; }
+  .place-add-btn:hover { background: #eab308; }
+  .post-place-label { font-size: .82rem; font-weight: 700; color: var(--navy); background: var(--yellow-l); border-radius: 8px; padding: 7px 12px; margin-bottom: 4px; }
 
   /* ── STATS STRIP ── */
   .stats-strip { background: var(--white); border-bottom: 1px solid var(--gray-100); text-align: center; padding: 7px 16px; font-size: .82rem; font-weight: 700; color: var(--gray-600); letter-spacing: .1px; }
   .stats-strip span { margin: 0 8px; }
 
+  /* ── HERO ── */
+  #hero { background: var(--navy); color: var(--white); text-align: center; padding: 36px 20px 32px; }
+  .hero-tagline { font-family: 'Fredoka', sans-serif; font-size: 2rem; font-weight: 700; margin-bottom: 10px; }
+  .hero-pill { display: inline-block; background: rgba(250,204,21,.15); border: 1.5px solid rgba(250,204,21,.35); border-radius: 50px; padding: 5px 16px; font-size: .82rem; font-weight: 700; color: var(--yellow); margin-bottom: 20px; }
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
+  .hero-btn { padding: 13px 28px; border-radius: 50px; border: none; font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 800; cursor: pointer; transition: transform .15s, box-shadow .15s; min-height: 44px; }
+  .hero-btn.coral   { background: var(--coral);   color: #fff; }
+  .hero-btn.emerald { background: var(--emerald); color: #fff; }
+  .hero-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,.2); }
+  .hero-stats { font-size: .88rem; font-weight: 700; color: rgba(255,255,255,.65); }
+  @media(max-width:600px){ .hero-tagline { font-size: 1.5rem; } .hero-btns { flex-direction: column; align-items: center; } .hero-btn { width: 100%; max-width: 320px; } }
+
   /* ── FOOTER ── */
   footer { text-align: center; padding: 22px 16px 28px; font-size: .8rem; font-weight: 600; color: var(--gray-400); border-top: 1px solid var(--gray-100); margin-top: 20px; line-height: 1.7; }
-  footer strong { color: var(--teal); }
+  footer strong { color: var(--navy); }
   footer .footer-warn { display: inline-block; margin-top: 4px; background: #fef9c3; color: #854d0e; border-radius: 50px; padding: 2px 10px; font-size: .75rem; font-weight: 700; }
+
+  /* ── MY CLAIMS TAB ── */
+  .claims-lookup-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; margin-bottom: 20px; }
+  .claims-lookup-card h2 { font-family: 'Fredoka', sans-serif; font-size: 1.2rem; font-weight: 600; color: var(--navy); margin-bottom: 16px; }
+  .claims-lookup-row { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
+  .claims-lookup-row input { flex: 1; min-width: 140px; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; }
+  .claims-lookup-row button { padding: 10px 20px; background: var(--yellow); color: var(--navy); border: none; border-radius: 10px; font-family: 'Nunito', sans-serif; font-weight: 800; cursor: pointer; font-size: .95rem; white-space: nowrap; }
+  .claims-lookup-row button:hover { background: #eab308; }
+  .claim-thread-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; }
+  .claim-thread-card h3 { font-family: 'Fredoka', sans-serif; font-size: 1.1rem; font-weight: 600; color: var(--navy); margin-bottom: 12px; }
+  .claim-detail-row { font-size: .85rem; color: var(--gray-600); margin-bottom: 4px; }
+  .claim-detail-row strong { color: var(--gray-800); }
 
   /* ── CARD FADE-IN ── */
   @keyframes card-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -249,20 +283,37 @@
 
   /* ── BUTTON HOVER POLISH ── */
   .tab-btn, .filter-btn, .action-btn, .modal-btn, .submit-btn, .tour-btn, .hiw-tour-btn { transition: background .18s, border-color .18s, color .18s, transform .12s, box-shadow .18s; }
-  .tab-btn:hover, .filter-btn:hover { transform: translateY(-1px); box-shadow: 0 2px 8px rgba(13,148,136,.12); }
+  .tab-btn:hover, .filter-btn:hover { transform: translateY(-1px); box-shadow: 0 2px 8px rgba(30,41,59,.12); }
   .action-btn:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(0,0,0,.08); }
 
-  /* ── MY CLAIMS TAB ── */
-  .claims-lookup-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; margin-bottom: 20px; }
-  .claims-lookup-card h2 { font-size: 1.2rem; font-weight: 800; color: var(--teal); margin-bottom: 16px; }
-  .claims-lookup-row { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
-  .claims-lookup-row input { flex: 1; min-width: 140px; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; }
-  .claims-lookup-row button { padding: 10px 20px; background: var(--teal); color: #fff; border: none; border-radius: 10px; font-family: 'Nunito', sans-serif; font-weight: 800; cursor: pointer; font-size: .95rem; white-space: nowrap; }
-  .claims-lookup-row button:hover { background: var(--teal-d); }
-  .claim-thread-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; }
-  .claim-thread-card h3 { font-size: 1.1rem; font-weight: 800; color: var(--teal); margin-bottom: 12px; }
-  .claim-detail-row { font-size: .85rem; color: var(--gray-600); margin-bottom: 4px; }
-  .claim-detail-row strong { color: var(--gray-800); }
+  /* ── CONFETTI ── */
+  .confetti-piece { position: fixed; width: 10px; height: 10px; top: -20px; border-radius: 2px; animation: confetti-fall 2.2s ease-in forwards; z-index: 99999; pointer-events: none; }
+  @keyframes confetti-fall {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ── DARK MODE ── */
+  body.dark { background: #0f172a; color: #f1f5f9; }
+  body.dark .card, body.dark .post-card, body.dark .modal,
+  body.dark .claims-lookup-card, body.dark .claim-thread-card,
+  body.dark .hiw-banner, body.dark .claim-card { background: #1e293b; border-color: #334155; }
+  body.dark input, body.dark select, body.dark textarea { background: #0f172a; color: #f1f5f9; border-color: #334155; }
+  body.dark .card-name, body.dark .card-chip { color: #e2e8f0; }
+  body.dark .card-chip { background: #334155; }
+  body.dark .card-desc, body.dark .claim-detail-row { color: #94a3b8; }
+  body.dark .manage-btn { background: #334155; color: #e2e8f0; }
+  body.dark .modal-overlay { background: rgba(0,0,0,.7); }
+  body.dark .tab-btn { background: #1e293b; border-color: #334155; color: #94a3b8; }
+  body.dark .tab-btn.active { background: var(--yellow); color: var(--navy); }
+  body.dark .filter-bar-wrap { background: #0f172a; }
+  body.dark .filter-btn { background: #1e293b; border-color: #334155; color: #94a3b8; }
+  body.dark label { color: #94a3b8; }
+  body.dark .section-title { color: #94a3b8; border-color: #334155; }
+  body.dark .modal-close { background: #334155; color: #e2e8f0; }
+  body.dark .modal h3 { color: var(--yellow); }
+  body.dark .stats-strip { background: #1e293b; border-color: #334155; color: #94a3b8; }
+  body.dark footer { border-color: #334155; color: #475569; }
 
   /* ── MOBILE ── */
   @media(max-width:600px){
@@ -279,1395 +330,1127 @@
     .modal-btn { min-height: 44px; }
     main { padding: 16px 12px 40px; overflow-x: hidden; }
   }
-  @media(max-width:480px){ header h1 { font-size: 1.6rem; } .post-card { padding: 20px 16px; } }
+  @media(max-width:480px){ header h1 { font-size: 1.8rem; } .post-card { padding: 20px 16px; } }
 </style>
 </head>
 <body>
 
+<!-- ── HEADER ── -->
 <header>
   <div class="header-row">
-    <span class="logo-emoji">🔍</span>
-    <h1>FoundIt <span id="header-subtitle">Virtual Lost & Found Board</span></h1>
-    <button id="hiw-reopen" onclick="showHIW()" style="background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.4);color:#fff;border-radius:50px;padding:5px 13px;font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:800;cursor:pointer;margin-left:10px;white-space:nowrap;">❓ How it works</button>
+    <span class="logo-emoji">🏷️</span>
+    <h1>FoundIt <span>Virtual Lost &amp; Found Board</span></h1>
+    <button id="dark-mode-toggle" title="Toggle dark mode" onclick="toggleDarkMode()">🌙</button>
   </div>
 </header>
 
+<!-- ── PLACE BAR ── -->
 <div class="place-bar">
-  <label>📍 Choose your place:</label>
-  <select class="place-select" id="place-select" onchange="onPlaceChange(this.value)"></select>
-  <button class="place-add-btn" onclick="openAddPlace()">➕ Add your school / colony</button>
+  <label for="place-select">📍 Viewing:</label>
+  <select class="place-select" id="place-select" onchange="onPlaceChange()"></select>
+  <button class="place-add-btn" onclick="openAddPlace()">＋ Add Place</button>
 </div>
 
+<!-- ── STATS STRIP ── -->
 <div class="stats-strip" id="stats-strip">
-  <span>📦 <span id="stat-active">0</span> active</span> •
-  <span>🎉 <span id="stat-returned">0</span> reunited</span> •
-  <span>🔗 <span id="stat-matches">0</span> possible matches</span>
+  <span>📦 <span id="stat-total">0</span> total</span>
+  <span>😟 <span id="stat-lost">0</span> lost</span>
+  <span>🙌 <span id="stat-found">0</span> found</span>
+  <span>✅ <span id="stat-returned">0</span> returned</span>
 </div>
 
+<!-- ── HERO ── -->
+<section id="hero">
+  <h2 class="hero-tagline">Lost it? Found it? Let's get it home.</h2>
+  <p class="hero-pill">📍 Now live in Bengaluru &bull; More cities coming soon 🚀</p>
+  <div class="hero-btns">
+    <button class="hero-btn coral" onclick="heroPost('lost')">😟 I lost something</button>
+    <button class="hero-btn emerald" onclick="heroPost('found')">🙌 I found something</button>
+  </div>
+  <div class="hero-stats">🎉 <span id="hero-reunited">0</span> reunited &nbsp;•&nbsp; 📦 <span id="hero-active">0</span> active &nbsp;•&nbsp; 🔗 <span id="hero-matches">0</span> matches</div>
+</section>
+
+<!-- ── MAIN ── -->
 <main>
+
   <!-- TABS -->
-  <div class="tabs">
-    <button class="tab-btn active" data-tab="board">📋 Active Board <span class="badge" id="active-count">0</span></button>
-    <button class="tab-btn" data-tab="post">➕ Post an Item</button>
-    <button class="tab-btn" data-tab="returned">🎉 Returned <span class="badge" id="returned-count">0</span></button>
-    <button class="tab-btn" data-tab="claims">💬 My Claims</button>
+  <div class="tabs" id="tabs">
+    <button class="tab-btn active" id="tab-board" onclick="showTab('board')">📋 Board <span class="badge" id="badge-board">0</span></button>
+    <button class="tab-btn" id="tab-post" onclick="showTab('post')">➕ Post Item</button>
+    <button class="tab-btn" id="tab-claims" onclick="showTab('claims')">🔎 My Claims</button>
+    <button class="tab-btn" id="tab-returned" onclick="showTab('returned')">✅ Returned <span class="badge" id="badge-returned">0</span></button>
   </div>
 
-  <!-- ── BOARD TAB ── -->
-  <div id="tab-board">
-    <div id="hiw-banner" class="hiw-banner" style="display:none">
+  <!-- BOARD TAB -->
+  <div id="pane-board">
+    <!-- HIW Banner -->
+    <div class="hiw-banner" id="hiw-banner">
       <div class="hiw-pills">
-        <span class="hiw-pill">📝 Post it</span>
-        <span class="hiw-arrow">→</span>
-        <span class="hiw-pill">💬 Claim privately</span>
-        <span class="hiw-arrow">→</span>
-        <span class="hiw-pill">✅ Mark returned</span>
+        <span class="hiw-pill">1️⃣ Post item</span>
+        <span class="hiw-arrow">›</span>
+        <span class="hiw-pill">2️⃣ Claim / match</span>
+        <span class="hiw-arrow">›</span>
+        <span class="hiw-pill">3️⃣ Verify PIN</span>
+        <span class="hiw-arrow">›</span>
+        <span class="hiw-pill">4️⃣ Handover code</span>
+        <span class="hiw-arrow">›</span>
+        <span class="hiw-pill">5️⃣ Reunited! 🎉</span>
       </div>
       <div class="hiw-actions">
-        <button class="hiw-tour-btn" onclick="startTour()">🎯 Take the tour</button>
-        <button class="hiw-close-btn" onclick="dismissHIW()" title="Dismiss">✕</button>
+        <button class="hiw-tour-btn" onclick="startTour()">▶ Take a Tour</button>
+        <button class="hiw-close-btn" onclick="document.getElementById('hiw-banner').style.display='none'" title="Dismiss">✕</button>
       </div>
     </div>
-    <div class="filter-bar">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn lost-btn" data-filter="lost">🟠 Lost</button>
-      <button class="filter-btn found-btn" data-filter="found">🟢 Found</button>
-      <select class="filter-select" id="cat-filter">
-        <option value="">All Categories</option>
-        <option value="Bottle">💧 Bottle</option>
-        <option value="ID Card">🪪 ID Card</option>
-        <option value="Calculator">🔢 Calculator</option>
-        <option value="Keys">🗝️ Keys</option>
-        <option value="Stationery">✏️ Stationery</option>
-        <option value="Electronics">📱 Electronics</option>
-        <option value="Clothing">👕 Clothing</option>
-        <option value="Other">📦 Other</option>
-      </select>
-      <div class="search-wrap">
-        <span class="search-icon">🔎</span>
-        <input type="text" id="search-input" placeholder="Search items…" autocomplete="off" />
+
+    <!-- Filter Bar -->
+    <div class="filter-bar-wrap">
+      <div class="filter-bar" id="filter-bar">
+        <button class="filter-btn active all-btn" onclick="setFilter('all',this)">All</button>
+        <button class="filter-btn lost-btn" onclick="setFilter('lost',this)">😟 Lost</button>
+        <button class="filter-btn found-btn" onclick="setFilter('found',this)">🙌 Found</button>
+        <select class="filter-select" id="cat-filter" onchange="renderBoard()">
+          <option value="">All Categories</option>
+          <option value="bag">👜 Bag</option>
+          <option value="electronics">📱 Electronics</option>
+          <option value="clothing">👕 Clothing</option>
+          <option value="id">🪪 ID/Card</option>
+          <option value="keys">🔑 Keys</option>
+          <option value="toy">🧸 Toy</option>
+          <option value="book">📚 Book</option>
+          <option value="other">📦 Other</option>
+        </select>
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" placeholder="Search items…" oninput="renderBoard()" />
+        </div>
       </div>
     </div>
-    <div class="cards-grid" id="active-cards"></div>
+
+    <!-- Cards Grid -->
+    <div class="cards-grid" id="cards-grid"></div>
   </div>
 
-  <!-- ── POST TAB ── -->
-  <div id="tab-post" style="display:none">
-    <div class="post-card">
-      <h2>📝 Post a Lost or Found Item</h2>
-      <div class="post-place-label" id="post-place-label"></div>
-      <form id="post-form" novalidate>
+  <!-- POST TAB -->
+  <div id="pane-post" style="display:none">
+    <div class="post-card" id="post-card">
+      <h2>📋 Post a Lost or Found Item</h2>
+      <div id="post-place-label" class="post-place-label" style="margin-bottom:12px"></div>
+      <form id="post-form" onsubmit="handlePost(event)">
         <div class="form-grid">
           <div class="form-group full">
             <label>Item Type *</label>
             <div class="type-toggle">
-              <button type="button" class="type-btn lost active" id="type-lost">😟 Lost</button>
-              <button type="button" class="type-btn found" id="type-found">😊 Found</button>
+              <button type="button" class="type-btn lost active" id="type-lost" onclick="setType('lost')">😟 I Lost It</button>
+              <button type="button" class="type-btn found" id="type-found" onclick="setType('found')">🙌 I Found It</button>
             </div>
-            <input type="hidden" id="f-type" value="lost" />
+          </div>
+          <div class="form-group full">
+            <label for="item-name">Item Name *</label>
+            <input type="text" id="item-name" placeholder="e.g. Blue water bottle" maxlength="80" required />
           </div>
           <div class="form-group">
-            <label for="f-name">Item Name *</label>
-            <input type="text" id="f-name" placeholder="e.g. Blue Water Bottle" maxlength="60" />
-            <span class="error-msg" id="err-name"></span>
-          </div>
-          <div class="form-group">
-            <label for="f-cat">Category *</label>
-            <select id="f-cat">
-              <option value="">– Select –</option>
-              <option value="Bottle">💧 Bottle</option>
-              <option value="ID Card">🪪 ID Card</option>
-              <option value="Calculator">🔢 Calculator</option>
-              <option value="Keys">🗝️ Keys</option>
-              <option value="Stationery">✏️ Stationery</option>
-              <option value="Electronics">📱 Electronics</option>
-              <option value="Clothing">👕 Clothing</option>
-              <option value="Other">📦 Other</option>
+            <label for="item-category">Category</label>
+            <select id="item-category">
+              <option value="other">📦 Other</option>
+              <option value="bag">👜 Bag</option>
+              <option value="electronics">📱 Electronics</option>
+              <option value="clothing">👕 Clothing</option>
+              <option value="id">🪪 ID/Card</option>
+              <option value="keys">🔑 Keys</option>
+              <option value="toy">🧸 Toy</option>
+              <option value="book">📚 Book</option>
             </select>
-            <span class="error-msg" id="err-cat"></span>
           </div>
           <div class="form-group">
-            <label for="f-where">Where *</label>
-            <input type="text" id="f-where" placeholder="e.g. Basketball Court" maxlength="80" />
-            <span class="error-msg" id="err-where"></span>
-          </div>
-          <div class="form-group">
-            <label for="f-when">Date *</label>
-            <input type="date" id="f-when" />
-            <span class="error-msg" id="err-when"></span>
+            <label for="item-location">Where *</label>
+            <input type="text" id="item-location" placeholder="e.g. Near main gate" maxlength="80" required />
           </div>
           <div class="form-group full">
-            <label for="f-desc">Short Description *</label>
-            <textarea id="f-desc" placeholder="Colour, size, any identifying marks…" maxlength="220"></textarea>
-            <span class="error-msg" id="err-desc"></span>
-          </div>
-          <!-- Secret question – only shown for FOUND items -->
-          <div class="form-group full" id="secret-q-wrap" style="display:none">
-            <label for="f-secret-q">🔐 Secret question for claimers <span style="font-weight:400;color:var(--gray-400)">(optional)</span></label>
-            <input type="text" id="f-secret-q" placeholder="e.g. What's in the pocket?" maxlength="120" />
-            <span class="field-hint">Pick something only the real owner would know, like the brand label, what's inside, or a scratch.</span>
+            <label for="item-desc">Description</label>
+            <textarea id="item-desc" placeholder="Color, brand, distinguishing features…" maxlength="300"></textarea>
           </div>
           <div class="form-group full">
-            <label for="f-photo">Photo <span style="font-weight:400;color:var(--gray-400)">(optional)</span></label>
-            <input type="file" id="f-photo" accept="image/*" />
-            <div class="photo-preview-wrap" id="photo-preview-wrap" style="display:none">
-              <img id="photo-preview" class="photo-preview" src="" alt="Preview" />
-              <button type="button" class="photo-clear" id="photo-clear" title="Remove photo">✕</button>
+            <label for="item-photo">Photo (optional)</label>
+            <input type="file" id="item-photo" accept="image/*" onchange="previewPhoto(this)" />
+            <div id="photo-preview-wrap" class="photo-preview-wrap" style="display:none">
+              <img id="photo-preview" class="photo-preview" src="" alt="preview" />
+              <button type="button" class="photo-clear" onclick="clearPhoto()">✕</button>
             </div>
           </div>
-          <div class="form-group">
-            <label for="f-pin">4-Digit Secret PIN *</label>
-            <input type="password" id="f-pin" placeholder="••••" maxlength="4" inputmode="numeric" pattern="\d{4}" />
-            <span class="pin-hint">Keep this PIN! You'll need it to manage your listing.</span>
-            <span class="error-msg" id="err-pin"></span>
+          <div class="form-group full">
+            <label for="item-contact">Contact (optional)</label>
+            <input type="text" id="item-contact" placeholder="Phone or email" maxlength="80" />
+          </div>
+          <div class="form-group full">
+            <label for="item-pin">Management PIN (4–8 digits) *</label>
+            <input type="password" id="item-pin" placeholder="Set a PIN to manage this item" maxlength="8" inputmode="numeric" required />
+            <span class="pin-hint">Remember this PIN — you'll need it to manage claims and mark as returned.</span>
+          </div>
+          <div class="form-group full">
+            <div id="post-error" class="error-msg" style="display:none"></div>
+            <button type="submit" class="submit-btn">🚀 Post Item</button>
           </div>
         </div>
-        <button type="submit" class="submit-btn" style="margin-top:18px">🚀 Post Item</button>
       </form>
     </div>
   </div>
 
-  <!-- ── RETURNED TAB ── -->
-  <div id="tab-returned" style="display:none">
-    <div class="section-title">🎉 Items that made it home</div>
-    <div class="cards-grid" id="returned-cards"></div>
+  <!-- MY CLAIMS TAB -->
+  <div id="pane-claims" style="display:none">
+    <div class="claims-lookup-card">
+      <h2>🔎 Look Up Your Claim</h2>
+      <p style="font-size:.88rem;color:var(--gray-600);margin-bottom:16px;">Enter the 8-character claim code you received when you submitted a claim.</p>
+      <div class="claims-lookup-row">
+        <input type="text" id="my-claim-code" placeholder="e.g. AB12CD34" maxlength="8" oninput="this.value=this.value.toUpperCase()" />
+        <button onclick="lookupClaim()">Look Up</button>
+      </div>
+      <div id="claim-lookup-error" class="error-msg" style="display:none;margin-top:8px"></div>
+    </div>
+    <div id="claim-thread-wrap" style="display:none"></div>
   </div>
 
-  <!-- ── MY CLAIMS TAB ── -->
-  <div id="tab-claims" style="display:none">
-    <div class="claims-lookup-card">
-      <h2>💬 My Claims</h2>
-      <p style="font-size:.88rem;color:var(--gray-600);margin-bottom:14px;">Enter the 6-character code you received when you submitted a claim to see replies and arrange handover.</p>
-      <div class="claims-lookup-row">
-        <input type="text" id="my-claim-code" placeholder="Enter your 6-char code" maxlength="6" autocomplete="off" />
-        <button onclick="lookupClaim()">Open Thread</button>
-      </div>
-      <span class="error-msg" id="err-claim-lookup"></span>
-    </div>
-    <div id="claim-thread-view" style="display:none"></div>
+  <!-- RETURNED TAB -->
+  <div id="pane-returned" style="display:none">
+    <p class="section-title">✅ Successfully Reunited Items</p>
+    <div class="cards-grid" id="returned-grid"></div>
   </div>
+
 </main>
 
-<!-- ── GUIDED TOUR ── -->
-<div class="tour-overlay hidden" id="tour-overlay"></div>
+<!-- ── FOOTER ── -->
+<footer>
+  <strong>FoundIt</strong> — Virtual Lost &amp; Found Board &nbsp;|&nbsp; Bengaluru 🇮🇳<br/>
+  <span class="footer-warn">⚠️ Always meet in a safe, public place for handovers.</span>
+</footer>
+
+<!-- ── MODALS ── -->
+
+<!-- Card Detail Modal -->
+<div class="modal-overlay" id="card-detail-modal">
+  <div class="modal" style="max-width:500px">
+    <button class="modal-close" onclick="document.getElementById('card-detail-modal').classList.remove('open')">✕</button>
+    <div id="card-detail-content"></div>
+  </div>
+</div>
+
+<!-- Claim Modal -->
+<div class="modal-overlay" id="claim-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('claim-modal')">✕</button>
+    <h3 id="claim-modal-title">Claim This Item</h3>
+    <div id="claim-modal-body"></div>
+  </div>
+</div>
+
+<!-- Manage Modal -->
+<div class="modal-overlay" id="manage-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('manage-modal')">✕</button>
+    <h3 id="manage-modal-title">🔑 Manage Item</h3>
+    <div id="manage-modal-body"></div>
+  </div>
+</div>
+
+<!-- PIN Modal -->
+<div class="modal-overlay" id="pin-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('pin-modal')">✕</button>
+    <h3>🔒 Enter Your PIN</h3>
+    <div class="form-group">
+      <label for="pin-input">PIN</label>
+      <input type="password" id="pin-input" placeholder="Enter management PIN" maxlength="8" inputmode="numeric" />
+      <div id="pin-error" class="error-msg" style="display:none">Incorrect PIN. Try again.</div>
+    </div>
+    <button class="modal-btn primary" onclick="submitPin()">Unlock</button>
+  </div>
+</div>
+
+<!-- Add Place Modal -->
+<div class="modal-overlay" id="add-place-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('add-place-modal')">✕</button>
+    <h3>📍 Add a New Place</h3>
+    <div class="form-group" style="margin-bottom:14px">
+      <label for="new-place-name">Place Name *</label>
+      <input type="text" id="new-place-name" placeholder="e.g. Greenwood Colony, Sarjapur" maxlength="80" />
+    </div>
+    <div class="form-group" style="margin-bottom:14px">
+      <label for="new-place-type">Type</label>
+      <select id="new-place-type">
+        <option value="school">🏫 School</option>
+        <option value="colony">🏘️ Colony / Society</option>
+        <option value="office">🏢 Office</option>
+        <option value="mall">🛒 Mall</option>
+        <option value="park">🌳 Park</option>
+        <option value="other">📍 Other</option>
+      </select>
+    </div>
+    <div id="add-place-error" class="error-msg" style="display:none;margin-bottom:8px"></div>
+    <button class="modal-btn primary" onclick="submitAddPlace()">Add Place</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Tour -->
+<div class="tour-overlay hidden" id="tour-overlay" onclick="endTour()"></div>
 <div class="tour-highlight" id="tour-highlight" style="display:none"></div>
 <div class="tour-tooltip" id="tour-tooltip" style="display:none">
   <div class="tour-step-label" id="tour-step-label"></div>
-  <p id="tour-text"></p>
+  <p id="tour-step-text"></p>
   <div class="tour-actions">
-    <button class="tour-btn back" id="tour-back">Back</button>
-    <button class="tour-btn next" id="tour-next">Next</button>
-    <button class="tour-btn skip" id="tour-skip">Skip</button>
+    <button class="tour-btn back" id="tour-back" onclick="tourStep(-1)">← Back</button>
+    <button class="tour-btn next" id="tour-next" onclick="tourStep(1)">Next →</button>
+    <button class="tour-btn skip" onclick="endTour()">Skip</button>
   </div>
 </div>
-
-<!-- ── CLAIM MODAL ── -->
-<div class="modal-overlay" id="claim-modal">
-  <div class="modal">
-    <button class="modal-close" id="claim-close">✕</button>
-    <h3 id="claim-title">Submit a Claim</h3>
-
-    <!-- CLAIM FORM -->
-    <div id="claim-form-section">
-      <div class="safety-note">🔒 Never share your phone number, address or social media. Meet only at a safe public spot.</div>
-      <div class="form-group">
-        <label for="claim-nick">Your Nickname *</label>
-        <input type="text" id="claim-nick" placeholder="e.g. Riya from 9B" maxlength="40" />
-        <span class="error-msg" id="err-claim-nick"></span>
-      </div>
-      <div class="form-group">
-        <label for="claim-where-lost">Where did you lose/find it? *</label>
-        <textarea id="claim-where-lost" placeholder="Describe the location…" maxlength="200" rows="2"></textarea>
-        <span class="error-msg" id="err-claim-where"></span>
-      </div>
-      <div class="form-group">
-        <label for="claim-when-lost">When did you lose/find it? *</label>
-        <input type="date" id="claim-when-lost" />
-        <span class="error-msg" id="err-claim-when"></span>
-      </div>
-      <div class="form-group">
-        <label for="claim-desc-detail">Describe it: colour, size, brand, stickers, what's inside *</label>
-        <textarea id="claim-desc-detail" placeholder="Be as specific as possible…" maxlength="300" rows="3"></textarea>
-        <span class="error-msg" id="err-claim-desc"></span>
-      </div>
-      <div class="form-group" id="claim-secret-q-wrap" style="display:none">
-        <label id="claim-secret-q-label">Secret question</label>
-        <textarea id="claim-secret-answer" placeholder="Your answer…" maxlength="200" rows="2"></textarea>
-        <span class="error-msg" id="err-claim-secret"></span>
-      </div>
-      <div class="form-group">
-        <label for="claim-photo-input">Photo <span style="font-weight:400;color:var(--gray-400)">(optional)</span></label>
-        <input type="file" id="claim-photo-input" accept="image/*" />
-        <div class="photo-preview-wrap" id="claim-photo-preview-wrap" style="display:none">
-          <img id="claim-photo-preview" class="photo-preview" src="" alt="Preview" />
-          <button type="button" class="photo-clear" id="claim-photo-clear" title="Remove photo">✕</button>
-        </div>
-      </div>
-      <button class="modal-btn primary" id="claim-send" style="margin-top:8px">📨 Submit Claim</button>
-    </div>
-
-    <!-- CODE REVEAL (shown after successful submit) -->
-    <div id="claim-code-section" style="display:none">
-      <p style="font-weight:800;font-size:.95rem;color:var(--gray-800);margin-bottom:4px;">Your claim code – save it!</p>
-      <div class="claim-code-box">
-        <span class="claim-code-val" id="claim-code-display"></span>
-      </div>
-      <p style="font-size:.82rem;color:var(--gray-600);margin-bottom:12px;">Use this code in the '💬 My Claims' tab to see the poster's reply.</p>
-      <button class="modal-btn secondary" id="claim-copy-btn" style="margin-bottom:6px">📋 Copy code</button>
-      <button class="modal-btn primary" id="claim-done-btn">Done</button>
-    </div>
-  </div>
-</div>
-
-<!-- ── MANAGE MODAL ── -->
-<div class="modal-overlay" id="manage-modal">
-  <div class="modal">
-    <button class="modal-close" id="manage-close">✕</button>
-    <h3 id="manage-title">Manage Listing</h3>
-    <div id="manage-pin-section">
-      <div class="form-group">
-        <label for="manage-pin">Enter your 4-digit PIN</label>
-        <input type="password" id="manage-pin" placeholder="••••" maxlength="4" inputmode="numeric" />
-        <span class="error-msg" id="err-manage-pin"></span>
-      </div>
-      <button class="modal-btn primary" id="manage-verify">🔓 Unlock</button>
-    </div>
-    <div id="manage-content" style="display:none"></div>
-  </div>
-</div>
-
-<!-- ── ADD PLACE MODAL ── -->
-<div class="modal-overlay" id="add-place-modal">
-  <div class="modal">
-    <button class="modal-close" onclick="$('add-place-modal').classList.remove('open')">✕</button>
-    <h3>➕ Add a School or Colony</h3>
-    <div class="form-group" style="margin-bottom:14px">
-      <label>Type</label>
-      <div class="type-toggle">
-        <button type="button" class="type-btn found active" id="apt-school" onclick="setAPType('school')">🏫 School</button>
-        <button type="button" class="type-btn lost"  id="apt-colony" onclick="setAPType('colony')">🏘️ Colony</button>
-      </div>
-    </div>
-    <div class="form-group" style="margin-bottom:14px">
-      <label for="ap-name">Name *</label>
-      <input type="text" id="ap-name" placeholder="e.g. St. Mary's School" maxlength="60" />
-      <span class="error-msg" id="err-ap-name"></span>
-    </div>
-    <button class="modal-btn primary" onclick="submitAddPlace()">✅ Add &amp; Select</button>
-  </div>
-</div>
-
-<!-- TOAST -->
-<div class="toast" id="toast"></div>
 
 <script>
-// ── HELPERS ──────────────────────────────────────────────
-const $ = id => document.getElementById(id);
-const qs = s => document.querySelector(s);
+/* ══════════════════════════════════════════════
+   STORAGE KEYS & HELPERS
+══════════════════════════════════════════════ */
+const ITEMS_KEY  = 'foundit_items_v7';
+const SEEDED_KEY = 'foundit_seeded_v7';
+const PLACES_KEY = 'foundit_places_v1';
+const DARK_KEY   = 'foundit_darkmode';
 
-const EMOJI_MAP = {
-  'Bottle':      '💧',
-  'ID Card':     '🪪',
-  'Calculator':  '🔢',
-  'Keys':        '🗝️',
-  'Stationery':  '✏️',
-  'Electronics': '📱',
-  'Clothing':    '👕',
-  'Other':       '📦',
-};
-
-function uuid() {
-  return Date.now().toString(36) + Math.random().toString(36).slice(2);
-}
-
-function fmtDate(iso) {
-  if (!iso) return '';
-  const d = new Date(iso + 'T00:00:00');
-  return d.toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' });
-}
-
-function fmtTime(ts) {
-  return new Date(ts).toLocaleString('en-IN', {
-    day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'
-  });
-}
-
-let toastTimer;
-function showToast(msg, type='') {
-  const t = $('toast');
-  t.textContent = msg;
-  t.className = 'toast show' + (type ? ' ' + type : '');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
-}
-
-function genCode() {
-  const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let s = '';
-  for (let i = 0; i < 6; i++) s += c[Math.floor(Math.random() * c.length)];
-  return s;
-}
-
-// ── STORAGE ──────────────────────────────────────────────
-function load() {
-  return JSON.parse(localStorage.getItem('foundit_items_v6') || '[]');
-}
-function save(items) {
-  localStorage.setItem('foundit_items_v6', JSON.stringify(items));
-}
-
-// ── PLACES ───────────────────────────────────────────────
-const PLACES_KEY    = 'foundit_places';
-const SEL_PLACE_KEY = 'foundit_selected_place';
 const DEFAULT_PLACES = [
-  { id: 'p1', name: 'Greenwood High School',  type: 'school' },
-  { id: 'p2', name: 'Delhi Public School',    type: 'school' },
-  { id: 'p3', name: 'Sunrise Colony',         type: 'colony' },
-  { id: 'p4', name: 'Green Park Society',     type: 'colony' },
+  { id:'p1', name:'Lakeview Public School, Indiranagar',       type:'school' },
+  { id:'p2', name:'Sunrise International School, Whitefield',  type:'school' },
+  { id:'p3', name:'Palm Meadows Colony, HSR Layout',           type:'colony' },
+  { id:'p4', name:'Green Park Society, Koramangala',           type:'colony' },
 ];
-function loadPlaces() {
-  return JSON.parse(localStorage.getItem(PLACES_KEY) || 'null') || DEFAULT_PLACES;
+
+const CAT_EMOJI = { bag:'👜', electronics:'📱', clothing:'👕', id:'🪪', keys:'🔑', toy:'🧸', book:'📚', other:'📦' };
+
+function $(id){ return document.getElementById(id); }
+function saveItems(items){ localStorage.setItem(ITEMS_KEY, JSON.stringify(items)); }
+function loadItems(){ try{ return JSON.parse(localStorage.getItem(ITEMS_KEY)) || []; }catch(e){ return []; } }
+function savePlaces(p){ localStorage.setItem(PLACES_KEY, JSON.stringify(p)); }
+function loadPlaces(){
+  try{
+    const p = JSON.parse(localStorage.getItem(PLACES_KEY));
+    return (p && p.length) ? p : DEFAULT_PLACES;
+  }catch(e){ return DEFAULT_PLACES; }
 }
-function savePlaces(arr) { localStorage.setItem(PLACES_KEY, JSON.stringify(arr)); }
-function getSelectedPlaceId() {
-  return localStorage.getItem(SEL_PLACE_KEY) || 'p1';
+function ts(){ return new Date().toISOString(); }
+function fmtDate(iso){ const d=new Date(iso); return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'}); }
+function genId(){ return Math.random().toString(36).slice(2,10); }
+function genCode(){
+  const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  return Array.from({length:8},()=>chars[Math.floor(Math.random()*chars.length)]).join('');
 }
-function setSelectedPlaceId(id) { localStorage.setItem(SEL_PLACE_KEY, id); }
-function getSelectedPlace() {
+
+/* ══════════════════════════════════════════════
+   STATE
+══════════════════════════════════════════════ */
+let currentFilter = 'all';
+let currentPlaceId = null;
+let pinCallback    = null;
+
+/* ══════════════════════════════════════════════
+   DARK MODE
+══════════════════════════════════════════════ */
+function toggleDarkMode(){
+  const isDark = document.body.classList.toggle('dark');
+  localStorage.setItem(DARK_KEY, isDark ? '1' : '0');
+  $('dark-mode-toggle').textContent = isDark ? '☀️' : '🌙';
+}
+function initDarkMode(){
+  if(localStorage.getItem(DARK_KEY) === '1'){
+    document.body.classList.add('dark');
+    $('dark-mode-toggle').textContent = '☀️';
+  }
+}
+
+/* ══════════════════════════════════════════════
+   PLACES
+══════════════════════════════════════════════ */
+function renderPlaceSelect(){
   const places = loadPlaces();
-  return places.find(p => p.id === getSelectedPlaceId()) || places[0];
+  const sel = $('place-select');
+  sel.innerHTML = '';
+  const groups = {};
+  places.forEach(p => { (groups[p.type] = groups[p.type]||[]).push(p); });
+  const typeLabel = {school:'🏫 Schools', colony:'🏘️ Colonies / Societies', office:'🏢 Offices', mall:'🛒 Malls', park:'🌳 Parks', other:'📍 Other'};
+  Object.keys(groups).forEach(type => {
+    const og = document.createElement('optgroup');
+    og.label = typeLabel[type]||type;
+    groups[type].forEach(p => {
+      const o = document.createElement('option');
+      o.value = p.id;
+      o.textContent = p.name;
+      og.appendChild(o);
+    });
+    sel.appendChild(og);
+  });
+  if(!currentPlaceId && places.length){ currentPlaceId = places[0].id; }
+  if(currentPlaceId){ sel.value = currentPlaceId; }
+  updatePostPlaceLabel();
 }
-function placeEmoji(type) { return type === 'school' ? '🏫' : '🏘️'; }
-
-// ── SAMPLE DATA ──────────────────────────────────────────
-const SAMPLES = [
-  { id:'sample1', placeId:'p1', type:'found', name:'Blue Steel Water Bottle', category:'Bottle',      where:'Basketball Court',       when:'2026-12-01', desc:'Scratched blue steel bottle, "ARJUN" written in marker on the bottom. Found near the bench after evening practice.', pin:'1234', messages:[], claims:[], returned:false, createdAt:Date.now()-86400000*2    },
-  { id:'sample2', placeId:'p1', type:'lost',  name:'School ID Card',          category:'ID Card',     where:'Library, 2nd Floor',     when:'2026-12-02', desc:'Class 10-B student ID card. Has a small rainbow sticker on the back corner. Very urgently needed for exam entry.', pin:'5678', messages:[], claims:[], returned:false, createdAt:Date.now()-86400000*1.5  },
-  { id:'sample3', placeId:'p1', type:'lost',  name:'Casio FX-991ES Calculator',category:'Calculator', where:'Science Lab',             when:'2026-12-02', desc:'Black Casio scientific calculator. Has a small green tape strip near the solar panel. Left it during physics lab.', pin:'2222', messages:[], claims:[], returned:false, createdAt:Date.now()-86400000*1    },
-  { id:'sample4', placeId:'p3', type:'found', name:'Set of Keys (3 keys)',     category:'Keys',        where:'Near Main Gate',          when:'2026-12-03', desc:'A bunch of 3 keys on a red heart-shaped keychain. Found lying on the footpath near the colony main gate around 8 AM.', pin:'3333', messages:[], claims:[], returned:false, createdAt:Date.now()-86400000*0.8, secretQuestion:'What colour is the keychain?'  },
-  { id:'sample5', placeId:'p1', type:'lost',  name:'Dark Blue Hoodie',         category:'Clothing',    where:'Canteen / Cafeteria',     when:'2026-12-04', desc:'Navy blue hoodie, size M, says "JUST DO IT" on the back in white. Left it on a chair at lunch. Has my name inside the collar.', pin:'4444', messages:[], claims:[], returned:false, createdAt:Date.now()-86400000*0.5  },
-  { id:'sample6', placeId:'p3', type:'found', name:'Black Wireless Earbuds Case',category:'Electronics',where:'Community Park Bench',  when:'2026-12-05', desc:'Small black charging case for wireless earbuds, no brand visible. Found on the park bench near the colony swings. Earbuds still inside.', pin:'9999', messages:[], claims:[], returned:false, createdAt:Date.now()-86400000*0.1  },
-  { id:'sample7', placeId:'p1', type:'lost',  name:'Blue Water Bottle',        category:'Bottle',      where:'School Bus Stop',         when:'2026-12-04', desc:'Blue steel bottle with a dent, lost after school.', pin:'1111', messages:[], claims:[], returned:false, createdAt:Date.now()-86400000*0.3  },
-  { id:'sample8', placeId:'p2', type:'found', name:'Geometry Box',             category:'Stationery',  where:'Maths Room',              when:'2026-12-03', desc:'Full geometry box with compass, protractor and set squares. Found on the last bench of the maths room after class.', pin:'6666', messages:[], claims:[], returned:false, createdAt:Date.now()-86400000*0.9  },
-  { id:'sample9', placeId:'p4', type:'lost',  name:'Grey Cat Collar with Bell', category:'Other',      where:'Near Block C Lift',       when:'2026-12-04', desc:'Small grey cat collar with a tiny silver bell. Our cat Mochi slipped out of it near the Block C lift. Please contact if found!', pin:'7777', messages:[], claims:[], returned:false, createdAt:Date.now()-86400000*0.4  },
-];
-
-function initSamples() {
-  if (!localStorage.getItem('foundit_seeded_v6')) {
-    save(SAMPLES);
-    localStorage.setItem('foundit_seeded_v6', '1');
-  }
+function onPlaceChange(){
+  currentPlaceId = $('place-select').value;
+  updatePostPlaceLabel();
+  renderBoard();
+  renderReturnedGrid();
+  updateStats();
 }
-
-// ── STATE ─────────────────────────────────────────────────
-let activeFilter = 'all';
-let catFilter = '';
-let searchQ = '';
-let currentTab = 'board';
-let claimTargetId = null;
-let manageTargetId = null;
-
-// ── MATCH LOGIC ──────────────────────────────────────────
-const STOP_WORDS = new Set(['the','and','with','near','has','was','for','are','its','this','that','from','have','been','into','after','left','very','small','inside','still','about','some']);
-
-function meaningful(text) {
-  return text.toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/)
-    .filter(w => w.length >= 3 && !STOP_WORDS.has(w));
+function updatePostPlaceLabel(){
+  const places = loadPlaces();
+  const p = places.find(x=>x.id===currentPlaceId);
+  $('post-place-label').textContent = p ? '📍 Posting for: ' + p.name : '';
 }
-
-function findMatches(item, allActive) {
-  const oppositeType = item.type === 'lost' ? 'found' : 'lost';
-  const candidates = allActive.filter(i => i.id !== item.id && i.type === oppositeType && i.category === item.category && i.placeId === item.placeId);
-  const itemWords = new Set(meaningful(item.name + ' ' + item.desc));
-  const scored = candidates
-    .map(c => ({ c, score: meaningful(c.name + ' ' + c.desc).filter(w => itemWords.has(w)).length }))
-    .filter(x => x.score >= 1)
-    .sort((a, b) => b.score - a.score);
-  return scored.length ? [scored[0].c] : [];
+function openAddPlace(){ openModal('add-place-modal'); }
+function submitAddPlace(){
+  const name = $('new-place-name').value.trim();
+  if(!name){ showFieldError('add-place-error','Place name is required'); return; }
+  const places = loadPlaces();
+  const id = 'p'+Date.now();
+  places.push({id, name, type: $('new-place-type').value });
+  savePlaces(places);
+  renderPlaceSelect();
+  currentPlaceId = id;
+  $('place-select').value = id;
+  updatePostPlaceLabel();
+  closeModal('add-place-modal');
+  $('new-place-name').value = '';
+  showToast('📍 Place added!', 'success');
 }
 
-function scrollToCard(id) {
-  if (currentTab !== 'board') document.querySelector('[data-tab="board"]').click();
-  setTimeout(() => {
-    const el = document.querySelector(`[data-card-id="${id}"]`);
-    if (!el) return;
-    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    el.classList.remove('match-highlight');
-    void el.offsetWidth;
-    el.classList.add('match-highlight');
-    el.addEventListener('animationend', () => el.classList.remove('match-highlight'), { once: true });
-  }, 150);
+/* ══════════════════════════════════════════════
+   SEED DATA
+══════════════════════════════════════════════ */
+function seedData(){
+  if(localStorage.getItem(SEEDED_KEY)) return;
+  const places = loadPlaces();
+  const pid1 = places[0]?.id || 'p1';
+  const pid2 = places[1]?.id || 'p2';
+  const seed = [
+    { id:genId(), placeId:pid1, type:'lost', name:'Blue JanSport Backpack', category:'bag', location:'Near main gate', desc:'Blue and grey JanSport, has a keychain of a small cactus. Had textbooks inside.', contact:'', pin:'1234', photo:'', claims:[], createdAt:new Date(Date.now()-3*86400000).toISOString() },
+    { id:genId(), placeId:pid1, type:'found', name:'Samsung Galaxy Buds', category:'electronics', location:'Assembly hall bench', desc:'White Samsung earbuds in case. Found after morning assembly.', contact:'', pin:'5678', photo:'', claims:[], createdAt:new Date(Date.now()-2*86400000).toISOString() },
+    { id:genId(), placeId:pid2, type:'lost', name:'School ID Card', category:'id', location:'Canteen area', desc:'ID card for Class 9B student. Name starts with "Priya".', contact:'', pin:'4321', photo:'', claims:[], createdAt:new Date(Date.now()-86400000).toISOString() },
+    { id:genId(), placeId:pid2, type:'found', name:'Set of Keys (3 keys)', category:'keys', location:'Parking lot', desc:'Silver keyring with 3 keys and a small red charm.', contact:'', pin:'8765', photo:'', claims:[], createdAt:new Date(Date.now()-43200000).toISOString() },
+    { id:genId(), placeId:pid1, type:'found', name:'Purple Water Bottle', category:'other', location:'Library', desc:'Purple Nalgene bottle with stickers on it. Name tag missing.', contact:'', pin:'2222', photo:'', claims:[], createdAt:new Date(Date.now()-7200000).toISOString() },
+  ];
+  saveItems(seed);
+  localStorage.setItem(SEEDED_KEY,'1');
 }
 
-// ── RENDER ────────────────────────────────────────────────
-function renderBoard() {
-  const pid = getSelectedPlaceId();
-  const items = load();
-  const allActive   = items.filter(i => !i.returned && i.placeId === pid);
-  const allReturned = items.filter(i =>  i.returned && i.placeId === pid);
+/* ══════════════════════════════════════════════
+   MATCH ENGINE
+══════════════════════════════════════════════ */
+function tokenize(str){
+  return (str||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2);
+}
+function findMatches(item, allItems){
+  const itemWords = new Set(tokenize(item.name + ' ' + item.desc));
+  const opposite = item.type === 'lost' ? 'found' : 'lost';
+  return allItems
+    .filter(c => c.id !== item.id && c.type === opposite && c.placeId === item.placeId && c.returned !== true)
+    .map(c => {
+      const candidateWords = tokenize(c.name + ' ' + c.desc);
+      const shared = candidateWords.filter(w => itemWords.has(w));
+      const pct = Math.round(shared.length / Math.max(itemWords.size, candidateWords.length) * 100);
+      return { item: c, pct, shared };
+    })
+    .filter(m => m.pct > 0)
+    .sort((a,b) => b.pct - a.pct)
+    .slice(0,3);
+}
 
-  $('active-count').textContent   = allActive.length;
-  $('returned-count').textContent = allReturned.length;
+/* ══════════════════════════════════════════════
+   STATS & HERO COUNTERS
+══════════════════════════════════════════════ */
+function updateStats(){
+  const items = loadItems().filter(i=>i.placeId===currentPlaceId);
+  const total    = items.filter(i=>!i.returned).length;
+  const lostCnt  = items.filter(i=>i.type==='lost'&&!i.returned).length;
+  const foundCnt = items.filter(i=>i.type==='found'&&!i.returned).length;
+  const retCnt   = items.filter(i=>i.returned).length;
+  $('stat-total').textContent    = total;
+  $('stat-lost').textContent     = lostCnt;
+  $('stat-found').textContent    = foundCnt;
+  $('stat-returned').textContent = retCnt;
+  $('badge-board').textContent   = total;
+  $('badge-returned').textContent= retCnt;
+}
+function updateHeroCounters(){
+  const allItems = loadItems();
+  const reunited = allItems.filter(i=>i.returned).length;
+  const active   = allItems.filter(i=>!i.returned).length;
+  // rough match count: items that have at least one match candidate
+  let matchCount = 0;
+  allItems.filter(i=>!i.returned).forEach(i=>{
+    if(findMatches(i,allItems).length > 0) matchCount++;
+  });
+  matchCount = Math.floor(matchCount/2); // pairs
+  $('hero-reunited').textContent = reunited;
+  $('hero-active').textContent   = active;
+  $('hero-matches').textContent  = matchCount;
+}
 
-  const totalMatches = allActive.reduce((sum, item) => sum + findMatches(item, allActive).length, 0);
-  $('stat-active').textContent   = allActive.length;
-  $('stat-returned').textContent = allReturned.length;
-  $('stat-matches').textContent  = totalMatches;
+/* ══════════════════════════════════════════════
+   TABS
+══════════════════════════════════════════════ */
+function showTab(tab){
+  ['board','post','claims','returned'].forEach(t=>{
+    $(('pane-'+t)).style.display = t===tab ? '' : 'none';
+    $('tab-'+t).classList.toggle('active', t===tab);
+  });
+  if(tab==='board')    { renderBoard(); updateStats(); }
+  if(tab==='returned') { renderReturnedGrid(); }
+}
 
-  // Active
-  let filtered = [...allActive];
-  if (activeFilter !== 'all') filtered = filtered.filter(i => i.type === activeFilter);
-  if (catFilter) filtered = filtered.filter(i => i.category === catFilter);
-  if (searchQ) {
-    const q = searchQ.toLowerCase();
-    filtered = filtered.filter(i =>
-      i.name.toLowerCase().includes(q) ||
-      i.desc.toLowerCase().includes(q) ||
-      i.where.toLowerCase().includes(q)
-    );
-  }
-  filtered.sort((a, b) => b.createdAt - a.createdAt);
+/* ══════════════════════════════════════════════
+   FILTER
+══════════════════════════════════════════════ */
+function setFilter(f, btn){
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  renderBoard();
+}
 
-  const grid = $('active-cards');
-  if (filtered.length === 0) {
-    grid.innerHTML = `<div class="empty-state"><div class="e-icon">🔍</div><p>No items match your search.</p></div>`;
+/* ══════════════════════════════════════════════
+   BOARD RENDER
+══════════════════════════════════════════════ */
+function renderBoard(){
+  const grid   = $('cards-grid');
+  const search = $('search-input').value.trim().toLowerCase();
+  const cat    = $('cat-filter').value;
+  const all    = loadItems();
+  let items    = all.filter(i => i.placeId===currentPlaceId && !i.returned);
+  if(currentFilter !== 'all') items = items.filter(i=>i.type===currentFilter);
+  if(cat)    items = items.filter(i=>i.category===cat);
+  if(search) items = items.filter(i=>(i.name+' '+i.desc+' '+i.location).toLowerCase().includes(search));
+  items.sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+
+  if(!items.length){
+    grid.innerHTML = `<div class="empty-state"><div class="e-icon">🏷️</div><p>No items here yet — be the first to post!</p></div>`;
   } else {
-    grid.innerHTML = filtered.map(item => cardHTML(item, false, allActive)).join('');
+    grid.innerHTML = items.map(item => buildCard(item, all)).join('');
   }
-
-  // Returned
-  const rGrid = $('returned-cards');
-  const sortedR = [...allReturned].sort((a,b) => b.createdAt - a.createdAt);
-  if (sortedR.length === 0) {
-    rGrid.innerHTML = `<div class="empty-state"><div class="e-icon">🎉</div><p>No returned items yet!</p></div>`;
-  } else {
-    rGrid.innerHTML = sortedR.map(r => cardHTML(r, true)).join('');
-  }
-
-  // update "Posting to" label
-  const place = getSelectedPlace();
-  const postLabel = $('post-place-label');
-  if (postLabel) postLabel.textContent = `Posting to: ${placeEmoji(place.type)} ${place.name}`;
-
-  $('header-subtitle').textContent = `${place.name} Lost & Found`;
+  updateStats();
+  updateHeroCounters();
 }
 
-function cardHTML(item, isReturned=false, allActive=[]) {
-  const emoji = EMOJI_MAP[item.category] || '📦';
-  const typeBadge = isReturned
-    ? `<span class="badge returned">✅ Returned</span>`
-    : item.type === 'lost'
-      ? `<span class="badge lost">😟 Lost</span>`
-      : `<span class="badge found">😊 Found</span>`;
+function buildCard(item, all){
+  const matches = findMatches(item, all);
+  const catEmoji = CAT_EMOJI[item.category]||'📦';
+  const matchChips = matches.map(m=>
+    `<button class="match-chip" onclick="event.stopPropagation();highlightCard('${m.item.id}')">🎯 ${m.pct}% match: ${escHtml(m.item.name)}</button>`
+  ).join('');
 
-  // ── CHANGE 1: colour-coded claim button based on item type ──
-  let claimBtnStyle, claimLabel;
-  if (item.type === 'lost') {
-    claimBtnStyle = 'background:#f43f5e;color:#fff;';
-    claimLabel = '🙋 I found it!';
-  } else {
-    claimBtnStyle = 'background:#10b981;color:#fff;';
-    claimLabel = '✋ It\'s mine!';
-  }
+  const photoHtml = item.photo
+    ? `<img class="card-photo" src="${item.photo}" alt="${escHtml(item.name)}" />`
+    : `<div class="card-emoji-big">${catEmoji}</div>`;
 
-  const claimCount = item.claims ? item.claims.length : 0;
-  const actions = isReturned
-    ? `<div class="returned-tag">🎉 Back with its owner!</div>`
-    : `<div class="card-actions">
-        <button class="action-btn" style="${claimBtnStyle}" onclick="openClaim('${item.id}')">${claimLabel}</button>
-        <button class="action-btn manage-btn" onclick="openManage('${item.id}')">🔑 Manage ${claimCount > 0 ? `<span style="background:var(--teal);color:white;border-radius:50px;padding:1px 7px;font-size:.75rem;margin-left:3px">${claimCount}</span>` : ''}</button>
-      </div>`;
+  const chips = [
+    `<span class="card-chip">${catEmoji} ${capFirst(item.category)}</span>`,
+    `<span class="card-chip">📍 ${escHtml(item.location)}</span>`,
+    `<span class="card-chip">📅 ${fmtDate(item.createdAt)}</span>`,
+  ].join('');
 
-  const matches = (!isReturned && allActive.length) ? findMatches(item, allActive) : [];
-  const matchChips = matches.length
-    ? `<div class="match-chips">${matches.map(m =>
-        `<button class="match-chip" onclick="scrollToCard('${m.id}')">🔗 Possible match: ${escHTML(m.name)}</button>`
-      ).join('')}</div>`
-    : '';
+  const pendingClaims = (item.claims||[]).filter(c=>c.status==='pending').length;
+  const claimBtnLabel = item.type==='found' ? '✋ I think it\'s mine' : '🙌 I found it!';
 
   return `
-    <div class="card" data-card-id="${item.id}">
-      ${item.photo ? `<img class="card-photo" src="${item.photo}" alt="${escHTML(item.name)}" />` : ''}
-      <div class="card-top">
-        ${item.photo ? '' : `<span class="card-emoji">${emoji}</span>`}
-        ${typeBadge}
+  <div class="card" id="card-${item.id}" onclick="openCardDetail('${item.id}')">
+    <div class="card-strip ${item.type}"></div>
+    <div class="card-hole"></div>
+    ${photoHtml}
+    <div class="card-body">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="card-name">${escHtml(item.name)}</span>
+        <span class="badge ${item.type}">${item.type==='lost'?'😟 Lost':'🙌 Found'}</span>
       </div>
-      <div class="card-name">${escHTML(item.name)}</div>
-      <div class="card-meta">
-        <span>📍 ${escHTML(item.where)}</span>
-        <span>📅 ${fmtDate(item.when)}</span>
-        <span>🏷️ ${escHTML(item.category)}</span>
+      <div class="card-chips">${chips}</div>
+      ${item.desc ? `<div class="card-desc">${escHtml(item.desc)}</div>` : ''}
+      ${matchChips ? `<div class="match-chips">${matchChips}</div>` : ''}
+    </div>
+    <div class="card-actions" onclick="event.stopPropagation()">
+      <button class="action-btn" style="background:${item.type==='lost'?'var(--coral-l)':'var(--emerald-l)'};color:${item.type==='lost'?'var(--coral)':'var(--emerald)'}" onclick="openClaim('${item.id}')">${claimBtnLabel}</button>
+      <button class="action-btn manage-btn" onclick="openManage('${item.id}')">🔑 Manage</button>
+    </div>
+  </div>`;
+}
+
+function highlightCard(id){
+  const el = $('card-'+id);
+  if(!el) return;
+  el.scrollIntoView({behavior:'smooth', block:'center'});
+  el.classList.remove('match-highlight');
+  void el.offsetWidth;
+  el.classList.add('match-highlight');
+}
+
+/* ══════════════════════════════════════════════
+   RETURNED GRID
+══════════════════════════════════════════════ */
+function renderReturnedGrid(){
+  const grid  = $('returned-grid');
+  const items = loadItems().filter(i=>i.placeId===currentPlaceId && i.returned);
+  if(!items.length){
+    grid.innerHTML = `<div class="empty-state"><div class="e-icon">🎉</div><p>Nothing reunited yet. Keep checking!</p></div>`;
+    return;
+  }
+  grid.innerHTML = items.map(item=>{
+    const catEmoji = CAT_EMOJI[item.category]||'📦';
+    const photoHtml = item.photo
+      ? `<img class="card-photo" src="${item.photo}" alt="${escHtml(item.name)}" />`
+      : `<div class="card-emoji-big">${catEmoji}</div>`;
+    return `
+    <div class="card">
+      <div class="card-strip returned"></div>
+      <div class="card-hole"></div>
+      ${photoHtml}
+      <div class="card-body">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="card-name">${escHtml(item.name)}</span>
+          <span class="badge returned">✅ Returned</span>
+        </div>
+        <div class="card-chips">
+          <span class="card-chip">${catEmoji} ${capFirst(item.category)}</span>
+          <span class="card-chip">📍 ${escHtml(item.location)}</span>
+        </div>
+        ${item.desc ? `<div class="card-desc">${escHtml(item.desc)}</div>` : ''}
       </div>
-      <div class="card-desc">${escHTML(item.desc)}</div>
-      ${matchChips}
-      ${actions}
+      <div class="returned-tag">🎉 Successfully Reunited!</div>
     </div>`;
+  }).join('');
 }
 
-function escHTML(s) {
-  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+/* ══════════════════════════════════════════════
+   CARD DETAIL MODAL
+══════════════════════════════════════════════ */
+function openCardDetail(id){
+  const all  = loadItems();
+  const item = all.find(i=>i.id===id);
+  if(!item) return;
+  const matches = findMatches(item, all);
+  const catEmoji = CAT_EMOJI[item.category]||'📦';
+
+  const photoHtml = item.photo
+    ? `<img src="${item.photo}" style="width:100%;max-height:200px;object-fit:contain;border-radius:12px;margin-bottom:12px;background:var(--gray-50)" />`
+    : `<div style="font-size:4rem;text-align:center;padding:16px 0">${catEmoji}</div>`;
+
+  const matchHtml = matches.length ? `
+    <div style="margin-top:12px">
+      <div style="font-size:.8rem;font-weight:800;color:var(--gray-600);margin-bottom:6px;">POSSIBLE MATCHES</div>
+      <div class="match-chips">${matches.map(m=>`<button class="match-chip" onclick="document.getElementById('card-detail-modal').classList.remove('open');setTimeout(()=>highlightCard('${m.item.id}'),300)">🎯 ${m.pct}% match: ${escHtml(m.item.name)}</button>`).join('')}</div>
+    </div>` : '';
+
+  const claimBtnLabel = item.type==='found' ? '✋ I think it\'s mine' : '🙌 I found it!';
+
+  $('card-detail-content').innerHTML = `
+    ${photoHtml}
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <span style="font-family:'Fredoka',sans-serif;font-size:1.3rem;font-weight:600;color:var(--gray-800)">${escHtml(item.name)}</span>
+      <span class="badge ${item.type}">${item.type==='lost'?'😟 Lost':'🙌 Found'}</span>
+    </div>
+    <div class="card-chips" style="margin-bottom:10px">
+      <span class="card-chip">${catEmoji} ${capFirst(item.category)}</span>
+      <span class="card-chip">📍 ${escHtml(item.location)}</span>
+      <span class="card-chip">📅 ${fmtDate(item.createdAt)}</span>
+      ${item.contact ? `<span class="card-chip">📞 ${escHtml(item.contact)}</span>` : ''}
+    </div>
+    ${item.desc ? `<div style="font-size:.9rem;color:var(--gray-600);line-height:1.6;margin-bottom:10px">${escHtml(item.desc)}</div>` : ''}
+    ${matchHtml}
+    <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+      <button class="modal-btn primary" style="flex:1" onclick="document.getElementById('card-detail-modal').classList.remove('open');openClaim('${item.id}')">${claimBtnLabel}</button>
+      <button class="modal-btn secondary" style="flex:1" onclick="document.getElementById('card-detail-modal').classList.remove('open');openManage('${item.id}')">🔑 Manage</button>
+    </div>`;
+  $('card-detail-modal').classList.add('open');
 }
 
-// ── PHOTO INPUT (post form) ───────────────────────────────
-let resizedPhotoDataURL = null;
+/* ══════════════════════════════════════════════
+   POST ITEM
+══════════════════════════════════════════════ */
+let currentType = 'lost';
+let photoDataUrl = '';
 
-$('f-photo').addEventListener('change', function() {
-  const file = this.files[0];
-  if (!file) return;
+function setType(t){
+  currentType = t;
+  $('type-lost').classList.toggle('active', t==='lost');
+  $('type-found').classList.toggle('active', t==='found');
+}
+
+function previewPhoto(input){
+  if(!input.files||!input.files[0]) return;
+  const file = input.files[0];
+  if(file.size > 2*1024*1024){ showToast('Image too large (max 2MB)', 'error'); input.value=''; return; }
   const reader = new FileReader();
-  reader.onload = function(e) {
-    const img = new Image();
-    img.onload = function() {
-      const MAX = 400;
-      let w = img.width, h = img.height;
-      if (w > MAX) { h = Math.round(h * MAX / w); w = MAX; }
-      const canvas = document.createElement('canvas');
-      canvas.width = w; canvas.height = h;
-      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-      resizedPhotoDataURL = canvas.toDataURL('image/jpeg', 0.7);
-      $('photo-preview').src = resizedPhotoDataURL;
-      $('photo-preview-wrap').style.display = '';
-    };
-    img.src = e.target.result;
+  reader.onload = e => {
+    photoDataUrl = e.target.result;
+    $('photo-preview').src = photoDataUrl;
+    $('photo-preview-wrap').style.display = 'inline-block';
   };
   reader.readAsDataURL(file);
-});
-
-$('photo-clear').addEventListener('click', function() {
-  resizedPhotoDataURL = null;
-  $('f-photo').value = '';
-  $('photo-preview').src = '';
-  $('photo-preview-wrap').style.display = 'none';
-});
-
-// ── PHOTO INPUT (claim form) ──────────────────────────────
-let claimPhotoDataURL = null;
-
-$('claim-photo-input').addEventListener('change', function() {
-  const file = this.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = function(e) {
-    const img = new Image();
-    img.onload = function() {
-      const MAX = 400;
-      let w = img.width, h = img.height;
-      if (w > MAX) { h = Math.round(h * MAX / w); w = MAX; }
-      const canvas = document.createElement('canvas');
-      canvas.width = w; canvas.height = h;
-      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-      claimPhotoDataURL = canvas.toDataURL('image/jpeg', 0.7);
-      $('claim-photo-preview').src = claimPhotoDataURL;
-      $('claim-photo-preview-wrap').style.display = '';
-    };
-    img.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
-});
-
-$('claim-photo-clear').addEventListener('click', function() {
-  claimPhotoDataURL = null;
-  $('claim-photo-input').value = '';
-  $('claim-photo-preview').src = '';
-  $('claim-photo-preview-wrap').style.display = 'none';
-});
-
-// ── TABS ─────────────────────────────────────────────────
-document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    currentTab = btn.dataset.tab;
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    $('tab-board').style.display    = currentTab === 'board'    ? '' : 'none';
-    $('tab-post').style.display     = currentTab === 'post'     ? '' : 'none';
-    $('tab-returned').style.display = currentTab === 'returned' ? '' : 'none';
-    $('tab-claims').style.display   = currentTab === 'claims'   ? '' : 'none';
-    if (currentTab === 'board' || currentTab === 'returned') renderBoard();
-  });
-});
-
-// ── FILTERS ───────────────────────────────────────────────
-document.querySelectorAll('.filter-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    activeFilter = btn.dataset.filter;
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    renderBoard();
-  });
-});
-$('cat-filter').addEventListener('change', e => { catFilter = e.target.value; renderBoard(); });
-$('search-input').addEventListener('input', e => { searchQ = e.target.value.trim(); renderBoard(); });
-
-// ── POST FORM ─────────────────────────────────────────────
-let selectedType = 'lost';
-
-function updatePostTypeUI() {
-  if (selectedType === 'found') {
-    $('secret-q-wrap').style.display = '';
-  } else {
-    $('secret-q-wrap').style.display = 'none';
-    $('f-secret-q').value = '';
-  }
 }
 
-$('type-lost').addEventListener('click', () => {
-  selectedType = 'lost';
-  $('type-lost').classList.add('active');
-  $('type-found').classList.remove('active');
-  $('f-type').value = 'lost';
-  updatePostTypeUI();
-});
-$('type-found').addEventListener('click', () => {
-  selectedType = 'found';
-  $('type-found').classList.add('active');
-  $('type-lost').classList.remove('active');
-  $('f-type').value = 'found';
-  updatePostTypeUI();
-});
+function clearPhoto(){
+  photoDataUrl='';
+  $('item-photo').value='';
+  $('photo-preview-wrap').style.display='none';
+}
 
-// Set today's date as default
-$('f-when').valueAsDate = new Date();
-
-$('post-form').addEventListener('submit', e => {
+function handlePost(e){
   e.preventDefault();
-  let valid = true;
+  const name     = $('item-name').value.trim();
+  const location = $('item-location').value.trim();
+  const pin      = $('item-pin').value.trim();
+  const errEl    = $('post-error');
 
-  const name  = $('f-name').value.trim();
-  const cat   = $('f-cat').value;
-  const where = $('f-where').value.trim();
-  const when  = $('f-when').value;
-  const desc  = $('f-desc').value.trim();
-  const pin   = $('f-pin').value.trim();
-  const secretQ = (selectedType === 'found') ? $('f-secret-q').value.trim() : '';
+  if(!name)         { showFieldError('post-error','Item name is required'); return; }
+  if(!location)     { showFieldError('post-error','Location is required'); return; }
+  if(!pin || pin.length < 4) { showFieldError('post-error','PIN must be at least 4 digits'); return; }
+  if(!currentPlaceId){ showFieldError('post-error','Please select a place first'); return; }
 
-  $('err-name').textContent  = '';
-  $('err-cat').textContent   = '';
-  $('err-where').textContent = '';
-  $('err-when').textContent  = '';
-  $('err-desc').textContent  = '';
-  $('err-pin').textContent   = '';
-
-  if (!name)  { $('err-name').textContent  = 'Item name is required.'; valid=false; }
-  if (!cat)   { $('err-cat').textContent   = 'Please select a category.'; valid=false; }
-  if (!where) { $('err-where').textContent = 'Location is required.'; valid=false; }
-  if (!when)  { $('err-when').textContent  = 'Date is required.'; valid=false; }
-  if (!desc)  { $('err-desc').textContent  = 'Description is required.'; valid=false; }
-  if (!/^\d{4}$/.test(pin)) { $('err-pin').textContent = 'PIN must be exactly 4 digits.'; valid=false; }
-
-  if (!valid) return;
-
-  const newItem = {
-    id: uuid(),
-    type: selectedType,
-    placeId: getSelectedPlaceId(),
-    name, category: cat, where, when, desc, pin,
-    secretQuestion: secretQ || null,
-    photo: resizedPhotoDataURL || null,
-    messages: [],
-    claims: [],
-    returned: false,
-    createdAt: Date.now(),
+  errEl.style.display='none';
+  const item = {
+    id: genId(), placeId: currentPlaceId, type: currentType,
+    name, category: $('item-category').value, location,
+    desc: $('item-desc').value.trim(), contact: $('item-contact').value.trim(),
+    pin, photo: photoDataUrl, claims: [], createdAt: ts(), returned: false
   };
+  const items = loadItems();
+  items.push(item);
+  saveItems(items);
 
-  const items = load();
-  items.push(newItem);
-  try {
-    save(items);
-  } catch(err) {
-    showToast('Photo too large, try a smaller one', 'error');
-    return;
-  }
+  // Reset form
+  $('post-form').reset();
+  clearPhoto();
+  currentType = 'lost';
+  setType('lost');
 
-  // reset form
-  $('f-name').value  = '';
-  $('f-cat').value   = '';
-  $('f-where').value = '';
-  $('f-when').valueAsDate = new Date();
-  $('f-desc').value  = '';
-  $('f-pin').value   = '';
-  $('f-secret-q').value = '';
-  resizedPhotoDataURL = null;
-  $('f-photo').value = '';
-  $('photo-preview').src = '';
-  $('photo-preview-wrap').style.display = 'none';
-  $('type-lost').classList.add('active');
-  $('type-found').classList.remove('active');
-  selectedType = 'lost';
-  $('f-type').value = 'lost';
-  updatePostTypeUI();
-
-  showToast('✅ Item posted successfully!', 'success');
-
-  // check for matches
-  const allActive = load().filter(i => !i.returned && i.placeId === getSelectedPlaceId());
-  const ms = findMatches(newItem, allActive);
-  if (ms.length) setTimeout(() => showToast(`🎯 Found ${ms.length} possible match${ms.length>1?'es':''}!`), 3200);
-
-  document.querySelector('[data-tab="board"]').click();
-});
-
-// ── CLAIM MODAL ───────────────────────────────────────────
-function openClaim(id) {
-  claimTargetId = id;
-  const item = load().find(i => i.id === id);
-  if (!item) return;
-
-  $('claim-title').textContent = item.type === 'found'
-    ? `✋ Claim – ${item.name}`
-    : `🙋 I found this – ${item.name}`;
-
-  // reset form
-  $('claim-nick').value = '';
-  $('claim-where-lost').value = '';
-  $('claim-when-lost').valueAsDate = new Date();
-  $('claim-desc-detail').value = '';
-  $('claim-secret-answer').value = '';
-  claimPhotoDataURL = null;
-  $('claim-photo-input').value = '';
-  $('claim-photo-preview').src = '';
-  $('claim-photo-preview-wrap').style.display = 'none';
-  ['err-claim-nick','err-claim-where','err-claim-when','err-claim-desc','err-claim-secret'].forEach(id => { $(id).textContent = ''; });
-
-  // show/hide secret question
-  if (item.secretQuestion) {
-    $('claim-secret-q-label').textContent = item.secretQuestion;
-    $('claim-secret-q-wrap').style.display = '';
-  } else {
-    $('claim-secret-q-wrap').style.display = 'none';
-  }
-
-  $('claim-form-section').style.display = '';
-  $('claim-code-section').style.display = 'none';
-  $('claim-modal').classList.add('open');
-}
-
-$('claim-close').addEventListener('click', () => $('claim-modal').classList.remove('open'));
-$('claim-modal').addEventListener('click', e => { if (e.target === $('claim-modal')) $('claim-modal').classList.remove('open'); });
-
-$('claim-send').addEventListener('click', () => {
-  const nick        = $('claim-nick').value.trim();
-  const whereLost   = $('claim-where-lost').value.trim();
-  const whenLost    = $('claim-when-lost').value;
-  const descDetail  = $('claim-desc-detail').value.trim();
-
-  const items = load();
-  const item = items.find(i => i.id === claimTargetId);
-  const needSecret = item && item.secretQuestion;
-  const secretAnswer = needSecret ? $('claim-secret-answer').value.trim() : '';
-
-  let valid = true;
-  ['err-claim-nick','err-claim-where','err-claim-when','err-claim-desc','err-claim-secret'].forEach(id => { $(id).textContent = ''; });
-
-  if (!nick)       { $('err-claim-nick').textContent  = 'Please enter a nickname.'; valid=false; }
-  if (!whereLost)  { $('err-claim-where').textContent = 'Please describe where.'; valid=false; }
-  if (!whenLost)   { $('err-claim-when').textContent  = 'Please pick a date.'; valid=false; }
-  if (!descDetail) { $('err-claim-desc').textContent  = 'Please describe the item.'; valid=false; }
-  if (needSecret && !secretAnswer) { $('err-claim-secret').textContent = 'Please answer the secret question.'; valid=false; }
-  if (!valid) return;
-
-  if (!item) return;
-  if (!item.claims) item.claims = [];
-
-  const code = genCode();
-  const claim = {
-    id: uuid(),
-    code,
-    nick,
-    whereLost,
-    whenLost,
-    descDetail,
-    secretAnswer: secretAnswer || null,
-    photo: claimPhotoDataURL || null,
-    messages: [],
-    status: 'pending',
-    handover: null,
-    ts: Date.now(),
-  };
-
-  item.claims.push(claim);
-  try {
-    save(items);
-  } catch(err) {
-    showToast('Photo too large, try a smaller one', 'error');
-    return;
-  }
-
-  // Show code
-  $('claim-code-display').textContent = code;
-  $('claim-form-section').style.display = 'none';
-  $('claim-code-section').style.display = '';
+  showToast('✅ Item posted!', 'success');
+  showTab('board');
   renderBoard();
-});
-
-$('claim-copy-btn').addEventListener('click', () => {
-  const code = $('claim-code-display').textContent;
-  navigator.clipboard.writeText(code).then(() => showToast('Copied!', 'success')).catch(() => {
-    showToast('Code: ' + code);
-  });
-});
-
-$('claim-done-btn').addEventListener('click', () => {
-  $('claim-modal').classList.remove('open');
-});
-
-// ── MANAGE MODAL ──────────────────────────────────────────
-const PIN_ATTEMPTS_KEY = 'foundit_pin_attempts';
-const MAX_ATTEMPTS = 5;
-
-function loadAttempts() {
-  return JSON.parse(localStorage.getItem(PIN_ATTEMPTS_KEY) || '{}');
-}
-function saveAttempts(obj) {
-  localStorage.setItem(PIN_ATTEMPTS_KEY, JSON.stringify(obj));
-}
-function getAttemptData(id) {
-  return loadAttempts()[id] || { count: 0, locked: false };
-}
-function setAttemptData(id, data) {
-  const all = loadAttempts();
-  all[id] = data;
-  saveAttempts(all);
+  updateStats();
+  updateHeroCounters();
 }
 
-function openManage(id) {
-  manageTargetId = id;
-  const item = load().find(i => i.id === id);
-  if (!item) return;
-  $('manage-title').textContent = `🔑 Manage – ${item.name}`;
-  $('manage-pin').value = '';
-  $('err-manage-pin').textContent = '';
-  $('manage-pin-section').style.display = '';
-  $('manage-content').style.display = 'none';
-  $('manage-modal').classList.add('open');
-  checkLockState(id);
+/* ══════════════════════════════════════════════
+   CLAIM
+══════════════════════════════════════════════ */
+function openClaim(itemId){
+  const items = loadItems();
+  const item  = items.find(i=>i.id===itemId);
+  if(!item) return;
+  $('claim-modal-title').textContent = item.type==='found' ? '✋ Claim This Item' : '🙌 Report Found';
+  $('claim-modal-body').innerHTML = `
+    <p style="font-size:.9rem;color:var(--gray-600);margin-bottom:16px">
+      ${item.type==='found' ? 'Describe how you can prove this is yours.' : 'Describe where you found this item.'}
+    </p>
+    <div class="form-group" style="margin-bottom:12px">
+      <label for="claim-name">Your Name *</label>
+      <input type="text" id="claim-name" placeholder="Your name" maxlength="80" />
+    </div>
+    <div class="form-group" style="margin-bottom:12px">
+      <label for="claim-contact">Contact *</label>
+      <input type="text" id="claim-contact" placeholder="Phone or email" maxlength="80" />
+    </div>
+    <div class="form-group" style="margin-bottom:12px">
+      <label for="claim-desc">Your Message *</label>
+      <textarea id="claim-desc" placeholder="Describe identifying features or explain…" maxlength="300"></textarea>
+    </div>
+    <div id="claim-error" class="error-msg" style="display:none;margin-bottom:8px"></div>
+    <button class="modal-btn primary" onclick="submitClaim('${itemId}')">Submit Claim</button>`;
+  openModal('claim-modal');
 }
 
-function checkLockState(id) {
-  const data = getAttemptData(id);
-  if (data.locked) {
-    $('manage-verify').disabled = true;
-    $('manage-pin').style.display = 'none';
-    $('err-manage-pin').textContent = '🔒 Locked after 5 wrong tries.';
-  } else {
-    $('manage-verify').disabled = false;
-    $('manage-pin').style.display = '';
-    if (data.count > 0) {
-      const left = MAX_ATTEMPTS - data.count;
-      $('err-manage-pin').textContent = `⚠️ ${left} tr${left===1?'y':'ies'} left.`;
-    }
-    setTimeout(() => $('manage-pin').focus(), 200);
-  }
+function submitClaim(itemId){
+  const name    = $('claim-name').value.trim();
+  const contact = $('claim-contact').value.trim();
+  const desc    = $('claim-desc').value.trim();
+  if(!name)    { showFieldError('claim-error','Name is required'); return; }
+  if(!contact) { showFieldError('claim-error','Contact is required'); return; }
+  if(!desc)    { showFieldError('claim-error','Message is required'); return; }
+
+  const items = loadItems();
+  const item  = items.find(i=>i.id===itemId);
+  if(!item) return;
+  const code = genCode();
+  item.claims = item.claims||[];
+  item.claims.push({ id:genId(), code, name, contact, desc, status:'pending', messages:[], createdAt:ts() });
+  saveItems(items);
+  closeModal('claim-modal');
+
+  $('claim-modal-body').innerHTML = '';
+  // Show code in a mini toast + detail box
+  const detailModal = $('claim-modal');
+  $('claim-modal-title').textContent = '🎉 Claim Submitted!';
+  $('claim-modal-body').innerHTML = `
+    <p style="font-size:.9rem;color:var(--gray-600);margin-bottom:12px">Your claim code (save this!):</p>
+    <div class="claim-code-box"><span class="claim-code-val">${code}</span></div>
+    <p style="font-size:.82rem;color:var(--gray-600);margin-bottom:16px">Use this code in <strong>My Claims</strong> tab to track replies.</p>
+    <button class="modal-btn secondary" onclick="closeModal('claim-modal')">Done</button>`;
+  openModal('claim-modal');
+  renderBoard();
 }
 
-$('manage-close').addEventListener('click', () => $('manage-modal').classList.remove('open'));
-$('manage-modal').addEventListener('click', e => { if (e.target === $('manage-modal')) $('manage-modal').classList.remove('open'); });
+/* ══════════════════════════════════════════════
+   MANAGE
+══════════════════════════════════════════════ */
+function openManage(itemId){
+  pinCallback = () => showManageModal(itemId);
+  $('pin-input').value = '';
+  $('pin-error').style.display='none';
+  $('pin-input').dataset.itemId = itemId;
+  openModal('pin-modal');
+  setTimeout(()=>$('pin-input').focus(),150);
+}
 
-$('manage-verify').addEventListener('click', verifyPin);
-$('manage-pin').addEventListener('keydown', e => { if (e.key === 'Enter') verifyPin(); });
-
-function verifyPin() {
-  const id = manageTargetId;
-  const data = getAttemptData(id);
-  if (data.locked) return;
-
-  const entered = $('manage-pin').value.trim();
-  const items = load();
-  const item = items.find(i => i.id === id);
-  if (!item) return;
-
-  if (entered !== item.pin) {
-    data.count = (data.count || 0) + 1;
-    if (data.count >= MAX_ATTEMPTS) {
-      data.locked = true;
-      setAttemptData(id, data);
-      $('manage-pin').style.display = 'none';
-      $('manage-pin').value = '';
-      $('manage-verify').disabled = true;
-      $('err-manage-pin').textContent = '🔒 Locked after 5 wrong tries.';
-    } else {
-      setAttemptData(id, data);
-      const left = MAX_ATTEMPTS - data.count;
-      $('err-manage-pin').textContent = `❌ Incorrect PIN. ${left} tr${left===1?'y':'ies'} left.`;
-      $('manage-pin').value = '';
-      $('manage-pin').focus();
-    }
+function submitPin(){
+  const itemId = $('pin-input').dataset.itemId;
+  const pin    = $('pin-input').value.trim();
+  const items  = loadItems();
+  const item   = items.find(i=>i.id===itemId);
+  if(!item || item.pin !== pin){
+    $('pin-error').style.display='';
     return;
   }
-
-  setAttemptData(id, { count: 0, locked: false });
-  $('err-manage-pin').textContent = '';
-  $('manage-pin-section').style.display = 'none';
-  showManageContent(item);
+  closeModal('pin-modal');
+  if(pinCallback){ pinCallback(); pinCallback=null; }
 }
 
-function showManageContent(item) {
-  const content = $('manage-content');
-  content.style.display = '';
-  content.innerHTML = buildManageHTML(item);
-  attachManageEvents(item.id);
+function showManageModal(itemId){
+  const items = loadItems();
+  const item  = items.find(i=>i.id===itemId);
+  if(!item) return;
+  $('manage-modal-title').textContent = '🔑 Manage: ' + item.name;
+  $('manage-modal-body').innerHTML = buildManageHTML(item, items);
+  attachManageEvents(itemId);
+  openModal('manage-modal');
 }
 
-function buildManageHTML(item) {
-  const claims = item.claims || [];
-  const hasApproved = claims.some(c => c.status === 'approved');
+function buildManageHTML(item, allItems){
+  const claims = item.claims||[];
+  const pendingCnt = claims.filter(c=>c.status==='pending').length;
+  let html = `<p style="font-size:.88rem;font-weight:700;color:var(--gray-600);margin-bottom:16px">📋 ${claims.length} claim(s) total, ${pendingCnt} pending</p>`;
 
-  if (claims.length === 0) {
-    return `<div class="no-msgs">No claims yet. Check back later!</div>
-      <button class="modal-btn success" id="mark-returned-btn" style="margin-top:16px;opacity:.5;cursor:not-allowed" disabled>✅ Mark as Returned</button>`;
+  if(!claims.length){
+    html += `<p style="color:var(--gray-400);font-size:.9rem;text-align:center;padding:20px 0">No claims yet.</p>`;
+  } else {
+    claims.forEach((claim,ci) => {
+      const msgs = claim.messages||[];
+      const chatHtml = msgs.map(m=>`
+        <div class="chat-msg ${m.from}">
+          <div>${escHtml(m.text)}</div>
+          <div class="chat-time">${fmtDate(m.ts)}</div>
+        </div>`).join('');
+      let handoverHtml = '';
+      if(claim.status==='approved' && claim.handoverCode){
+        handoverHtml = `<div class="handover-box">🤝 Handover Code: <span class="handover-code">${claim.handoverCode}</span><br/><small>Share this code privately with the claimer to confirm handover.</small></div>`;
+      }
+      let actionBtns = '';
+      if(claim.status==='pending'){
+        actionBtns = `
+          <button class="modal-btn success" style="margin-top:8px" onclick="approveClaim('${item.id}','${claim.id}')">✅ Approve & Generate Handover Code</button>
+          <button class="modal-btn danger"  style="margin-top:6px" onclick="rejectClaim('${item.id}','${claim.id}')">❌ Reject</button>`;
+      }
+      html += `
+        <div class="claim-card">
+          <div class="claim-card-header">
+            <strong style="font-size:.9rem">${escHtml(claim.name)}</strong>
+            <span class="status-badge ${claim.status}">${claim.status}</span>
+          </div>
+          <div class="claim-detail-row"><strong>Contact:</strong> ${escHtml(claim.contact)}</div>
+          <div class="claim-detail-row"><strong>Message:</strong> ${escHtml(claim.desc)}</div>
+          <div class="claim-detail-row"><strong>Code:</strong> <code>${claim.code}</code></div>
+          ${handoverHtml}
+          <div class="chat-thread" id="chat-${claim.id}">${chatHtml}</div>
+          <div class="reply-row">
+            <textarea id="reply-${claim.id}" placeholder="Reply to claimer…" rows="2"></textarea>
+            <button class="reply-btn" onclick="sendReply('${item.id}','${claim.id}')">Send</button>
+          </div>
+          ${actionBtns}
+        </div>`;
+    });
   }
 
-  let html = '';
-  claims.forEach((claim, ci) => {
-    const statusLabel = claim.status === 'approved' ? 'Approved' : claim.status === 'rejected' ? 'Not the owner' : 'Pending';
-    const statusCls   = claim.status === 'approved' ? 'approved' : claim.status === 'rejected' ? 'rejected' : 'pending';
-
-    // messages
-    let msgsHTML = '';
-    if (claim.messages && claim.messages.length) {
-      msgsHTML = `<div class="chat-thread" id="chat-${claim.id}">` +
-        claim.messages.map(m => `
-          <div class="chat-msg ${m.from === 'claimer' ? 'claimer' : 'poster'}">
-            ${escHTML(m.text)}
-            <div class="chat-time">${m.from === 'claimer' ? '👤' : '📌'} ${fmtTime(m.ts)}</div>
-          </div>`).join('') +
-        `</div>`;
-    } else {
-      msgsHTML = `<div class="chat-thread" id="chat-${claim.id}"><div class="no-msgs" style="font-size:.8rem">No messages yet.</div></div>`;
-    }
-
-    // approve / reject buttons
-    let actionBtns = '';
-    if (claim.status === 'pending') {
-      actionBtns = `
-        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-          <button class="modal-btn success" style="flex:1;padding:9px;font-size:.85rem;" data-approve="${claim.id}">✅ Approve</button>
-          <button class="modal-btn danger"  style="flex:1;padding:9px;font-size:.85rem;" data-reject="${claim.id}">❌ Not the owner</button>
-        </div>`;
-    }
-
-    // handover section
-    let handoverHTML = '';
-    if (claim.status === 'approved') {
-      if (claim.handover) {
-        handoverHTML = `
-          <div class="handover-box">
-            <div style="font-weight:800;margin-bottom:4px">📍 Handover arranged</div>
-            <div>Spot: <strong>${escHTML(claim.handover.spot)}</strong></div>
-            <div>Time: <strong>${escHTML(claim.handover.time)}</strong></div>
-            <div style="margin-top:6px">Handover code: <span class="handover-code">${escHTML(claim.handover.code)}</span></div>
-          </div>`;
-      } else {
-        handoverHTML = `
-          <div style="margin-top:10px;padding:12px;background:var(--gray-50);border-radius:10px;border:1.5px solid var(--gray-200)">
-            <div style="font-size:.85rem;font-weight:800;margin-bottom:8px">📍 Arrange handover</div>
-            <div class="form-group" style="margin-bottom:8px">
-              <label>Spot</label>
-              <select id="handover-spot-${claim.id}">
-                <option value="School office">School office</option>
-                <option value="Security desk">Security desk</option>
-                <option value="Class teacher">Class teacher</option>
-                <option value="Colony clubhouse">Colony clubhouse</option>
-              </select>
-            </div>
-            <div class="form-group" style="margin-bottom:8px">
-              <label>Time</label>
-              <input type="time" id="handover-time-${claim.id}" />
-            </div>
-            <button class="modal-btn primary" style="font-size:.85rem;padding:9px;" data-handover="${claim.id}">Confirm handover</button>
-          </div>`;
-      }
-    }
-
-    // photo
-    const photoHTML = claim.photo
-      ? `<img src="${claim.photo}" style="width:100%;max-height:140px;object-fit:cover;border-radius:8px;margin:6px 0;border:1.5px solid var(--gray-200)" alt="Claim photo" />`
-      : '';
-
-    html += `
-      <div class="claim-card">
-        <div class="claim-card-header">
-          <strong style="font-size:.9rem">👤 ${escHTML(claim.nick)}</strong>
-          <span class="status-badge ${statusCls}">${statusLabel}</span>
-        </div>
-        <div class="claim-detail-row">📍 <strong>Where:</strong> ${escHTML(claim.whereLost)}</div>
-        <div class="claim-detail-row">📅 <strong>When:</strong> ${fmtDate(claim.whenLost)}</div>
-        <div class="claim-detail-row">📝 <strong>Desc:</strong> ${escHTML(claim.descDetail)}</div>
-        ${claim.secretAnswer ? `<div class="claim-detail-row">🔐 <strong>Answer:</strong> ${escHTML(claim.secretAnswer)}</div>` : ''}
-        ${photoHTML}
-        ${msgsHTML}
-        <div class="reply-row">
-          <textarea id="reply-ta-${claim.id}" placeholder="Reply to this claim…"></textarea>
-          <button class="reply-btn" data-reply="${claim.id}">Send</button>
-        </div>
-        ${actionBtns}
-        ${handoverHTML}
-      </div>`;
-  });
-
-  html += `<button class="modal-btn success" id="mark-returned-btn" style="margin-top:8px${!hasApproved ? ';opacity:.5;cursor:not-allowed' : ''}" ${!hasApproved ? 'disabled' : ''}>✅ Mark as Returned</button>`;
+  if(!item.returned){
+    html += `<hr style="margin:16px 0;border:none;border-top:1px solid var(--gray-200)"/>
+    <button class="modal-btn danger" id="mark-returned-btn" data-id="${item.id}">🎉 Mark as Returned</button>`;
+  }
+  html += `<button class="modal-btn secondary" style="margin-top:8px" id="delete-item-btn" data-id="${item.id}">🗑️ Delete This Post</button>`;
   return html;
 }
 
-function attachManageEvents(itemId) {
-  // Reply buttons
-  document.querySelectorAll('[data-reply]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const claimId = btn.dataset.reply;
-      const ta = $(`reply-ta-${claimId}`);
-      const text = ta ? ta.value.trim() : '';
-      if (!text) return;
-      const items = load();
-      const item = items.find(i => i.id === itemId);
-      if (!item) return;
-      const claim = (item.claims || []).find(c => c.id === claimId);
-      if (!claim) return;
-      claim.messages.push({ from: 'poster', text, ts: Date.now() });
-      save(items);
-      showToast('Reply sent!', 'success');
-      showManageContent(item);
-    });
-  });
-
-  // Approve buttons
-  document.querySelectorAll('[data-approve]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const claimId = btn.dataset.approve;
-      const items = load();
-      const item = items.find(i => i.id === itemId);
-      if (!item) return;
-      const claim = (item.claims || []).find(c => c.id === claimId);
-      if (!claim) return;
-      claim.status = 'approved';
-      save(items);
-      showToast('Claim approved!', 'success');
-      showManageContent(item);
-    });
-  });
-
-  // Reject buttons
-  document.querySelectorAll('[data-reject]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const claimId = btn.dataset.reject;
-      const items = load();
-      const item = items.find(i => i.id === itemId);
-      if (!item) return;
-      const claim = (item.claims || []).find(c => c.id === claimId);
-      if (!claim) return;
-      claim.status = 'rejected';
-      save(items);
-      showToast('Claim marked as not the owner.');
-      showManageContent(item);
-    });
-  });
-
-  // Handover confirm
-  document.querySelectorAll('[data-handover]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const claimId = btn.dataset.handover;
-      const spot = $(`handover-spot-${claimId}`) ? $(`handover-spot-${claimId}`).value : '';
-      const time = $(`handover-time-${claimId}`) ? $(`handover-time-${claimId}`).value : '';
-      if (!time) { showToast('Please pick a time.', 'error'); return; }
-      const items = load();
-      const item = items.find(i => i.id === itemId);
-      if (!item) return;
-      const claim = (item.claims || []).find(c => c.id === claimId);
-      if (!claim) return;
-      const code = String(Math.floor(1000 + Math.random() * 9000));
-      claim.handover = { spot, time, code };
-      save(items);
-      showToast('Handover arranged! 🎉', 'success');
-      showManageContent(item);
-    });
-  });
-
-  // Mark returned
+function attachManageEvents(itemId){
   const retBtn = $('mark-returned-btn');
-  if (retBtn && !retBtn.disabled) {
-    retBtn.addEventListener('click', () => {
-      const items = load();
-      const idx = items.findIndex(i => i.id === itemId);
-      if (idx === -1) return;
-      items[idx].returned = true;
-      save(items);
-      $('manage-modal').classList.remove('open');
-      showToast('🎉 Item marked as Returned!', 'success');
-      renderBoard();
-      setTimeout(() => document.querySelector('[data-tab="returned"]').click(), 400);
-    });
+  if(retBtn) retBtn.addEventListener('click', ()=>markReturned(itemId));
+  const delBtn = $('delete-item-btn');
+  if(delBtn) delBtn.addEventListener('click', ()=>deleteItem(itemId));
+}
+
+function sendReply(itemId, claimId){
+  const ta    = $('reply-'+claimId);
+  const text  = ta.value.trim();
+  if(!text) return;
+  const items = loadItems();
+  const item  = items.find(i=>i.id===itemId);
+  const claim = item?.claims?.find(c=>c.id===claimId);
+  if(!claim) return;
+  claim.messages = claim.messages||[];
+  claim.messages.push({from:'poster', text, ts:ts()});
+  saveItems(items);
+  ta.value='';
+  const thread = $('chat-'+claimId);
+  if(thread){
+    const div = document.createElement('div');
+    div.className='chat-msg poster';
+    div.innerHTML=`<div>${escHtml(text)}</div><div class="chat-time">Just now</div>`;
+    thread.appendChild(div);
+    thread.scrollTop=thread.scrollHeight;
   }
 }
 
-// ── MY CLAIMS TAB ─────────────────────────────────────────
-function lookupClaim() {
-  const code = $('my-claim-code').value.toUpperCase().trim();
-  $('err-claim-lookup').textContent = '';
-  if (code.length < 6) { $('err-claim-lookup').textContent = 'Please enter a 6-character code.'; return; }
+function approveClaim(itemId, claimId){
+  const items = loadItems();
+  const item  = items.find(i=>i.id===itemId);
+  const claim = item?.claims?.find(c=>c.id===claimId);
+  if(!claim) return;
+  claim.status = 'approved';
+  claim.handoverCode = genCode();
+  saveItems(items);
+  closeModal('manage-modal');
+  showManageModal(itemId);
+  showToast('✅ Claim approved! Handover code generated.', 'success');
+}
 
-  const items = load();
-  let foundItem = null, foundClaim = null;
-  for (const item of items) {
-    if (!item.claims) continue;
-    const c = item.claims.find(cl => cl.code === code);
-    if (c) { foundItem = item; foundClaim = c; break; }
+function rejectClaim(itemId, claimId){
+  const items = loadItems();
+  const item  = items.find(i=>i.id===itemId);
+  const claim = item?.claims?.find(c=>c.id===claimId);
+  if(!claim) return;
+  claim.status = 'rejected';
+  saveItems(items);
+  closeModal('manage-modal');
+  showManageModal(itemId);
+  showToast('Claim rejected.', '');
+}
+
+function markReturned(itemId){
+  const items = loadItems();
+  const item  = items.find(i=>i.id===itemId);
+  if(!item) return;
+  item.returned = true;
+  saveItems(items);
+  closeModal('manage-modal');
+  renderBoard();
+  renderReturnedGrid();
+  updateStats();
+  updateHeroCounters();
+  showReunitedCelebration();
+}
+
+function deleteItem(itemId){
+  if(!confirm('Delete this post? This cannot be undone.')) return;
+  let items = loadItems();
+  items = items.filter(i=>i.id!==itemId);
+  saveItems(items);
+  closeModal('manage-modal');
+  renderBoard();
+  updateStats();
+  updateHeroCounters();
+  showToast('Post deleted.', '');
+}
+
+/* ══════════════════════════════════════════════
+   MY CLAIMS LOOKUP
+══════════════════════════════════════════════ */
+function lookupClaim(){
+  const code = $('my-claim-code').value.trim().toUpperCase();
+  const errEl = $('claim-lookup-error');
+  if(code.length !== 8){ showFieldError('claim-lookup-error','Please enter your 8-character claim code'); return; }
+  errEl.style.display='none';
+
+  const items = loadItems();
+  let foundClaim=null, parentItem=null;
+  for(const item of items){
+    const c=(item.claims||[]).find(cl=>cl.code===code);
+    if(c){ foundClaim=c; parentItem=item; break; }
   }
-
-  if (!foundItem) {
-    $('err-claim-lookup').textContent = 'No claim found with that code. Check the code and try again.';
+  if(!foundClaim){
+    showFieldError('claim-lookup-error','No claim found with that code. Check the code and try again.');
+    $('claim-thread-wrap').style.display='none';
     return;
   }
 
-  renderClaimThread(foundItem, foundClaim);
-}
+  const wrap = $('claim-thread-wrap');
+  const msgs = foundClaim.messages||[];
+  const chatHtml = msgs.map(m=>`
+    <div class="chat-msg ${m.from}">
+      <div>${escHtml(m.text)}</div>
+      <div class="chat-time">${fmtDate(m.ts)}</div>
+    </div>`).join('') || `<div class="no-msgs">No messages yet.</div>`;
 
-$('my-claim-code').addEventListener('keydown', e => { if (e.key === 'Enter') lookupClaim(); });
-
-function renderClaimThread(item, claim) {
-  const typeBadge = item.type === 'lost'
-    ? `<span class="badge lost">😟 Lost</span>`
-    : `<span class="badge found">😊 Found</span>`;
-
-  const photoHTML = claim.photo
-    ? `<img src="${claim.photo}" style="width:100%;max-height:160px;object-fit:cover;border-radius:8px;margin:6px 0;border:1.5px solid var(--gray-200)" alt="Claim photo" />`
-    : '';
-
-  let msgsHTML = '';
-  if (claim.messages && claim.messages.length) {
-    msgsHTML = `<div class="chat-thread" id="thread-msgs">` +
-      claim.messages.map(m => `
-        <div class="chat-msg ${m.from === 'claimer' ? 'claimer' : 'poster'}">
-          ${escHTML(m.text)}
-          <div class="chat-time">${m.from === 'claimer' ? '👤 You' : '📌 Poster'} · ${fmtTime(m.ts)}</div>
-        </div>`).join('') +
-      `</div>`;
-  } else {
-    msgsHTML = `<div class="chat-thread" id="thread-msgs"><div class="no-msgs">No messages yet. The poster will reply here.</div></div>`;
+  let handoverHtml='';
+  if(foundClaim.status==='approved'&&foundClaim.handoverCode){
+    handoverHtml=`<div class="handover-box">🤝 Your handover code: <span class="handover-code">${foundClaim.handoverCode}</span><br/><small>Show this to the poster to confirm handover.</small></div>`;
   }
 
-  let handoverHTML = '';
-  if (claim.handover) {
-    handoverHTML = `
-      <div class="handover-box">
-        <div style="font-weight:800;margin-bottom:4px">🎉 Handover arranged!</div>
-        <div>Spot: <strong>${escHTML(claim.handover.spot)}</strong></div>
-        <div>Time: <strong>${escHTML(claim.handover.time)}</strong></div>
-        <div style="margin-top:6px">Your handover code: <span class="handover-code">${escHTML(claim.handover.code)}</span></div>
-        <div style="font-size:.78rem;color:var(--gray-600);margin-top:4px">Show this code when picking up your item.</div>
-      </div>`;
-  }
-
-  const statusLabel = claim.status === 'approved' ? '✅ Approved' : claim.status === 'rejected' ? '❌ Not approved' : '⏳ Pending review';
-  const statusColor = claim.status === 'approved' ? 'var(--green)' : claim.status === 'rejected' ? '#dc2626' : 'var(--gray-600)';
-
-  const html = `
+  wrap.style.display='';
+  wrap.innerHTML=`
     <div class="claim-thread-card">
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap">
-        <h3 style="margin:0">${escHTML(item.name)}</h3>
-        ${typeBadge}
-        <span style="font-size:.82rem;font-weight:800;color:${statusColor};margin-left:auto">${statusLabel}</span>
+      <h3>📋 Claim: ${escHtml(parentItem.name)}</h3>
+      <div class="claim-detail-row"><strong>Status:</strong> <span class="status-badge ${foundClaim.status}">${foundClaim.status}</span></div>
+      <div class="claim-detail-row"><strong>Your message:</strong> ${escHtml(foundClaim.desc)}</div>
+      ${handoverHtml}
+      <div style="font-size:.8rem;font-weight:800;color:var(--gray-600);margin:14px 0 6px">MESSAGES FROM POSTER</div>
+      <div class="chat-thread">${chatHtml}</div>
+      <div class="reply-row" style="margin-top:10px">
+        <textarea id="claimer-reply-ta" placeholder="Send a message to the poster…" rows="2"></textarea>
+        <button class="reply-btn" onclick="sendClaimerReply('${parentItem.id}','${foundClaim.id}')">Send</button>
       </div>
-      <div class="safety-note">🔒 Never share your phone number, address or social media. Meet only at a safe public spot.</div>
-      <div class="claim-detail-row">📍 <strong>Your location:</strong> ${escHTML(claim.whereLost)}</div>
-      <div class="claim-detail-row">📅 <strong>Your date:</strong> ${fmtDate(claim.whenLost)}</div>
-      <div class="claim-detail-row">📝 <strong>Your description:</strong> ${escHTML(claim.descDetail)}</div>
-      ${claim.secretAnswer ? `<div class="claim-detail-row">🔐 <strong>Secret answer:</strong> ${escHTML(claim.secretAnswer)}</div>` : ''}
-      ${photoHTML}
-      <div style="font-size:.82rem;font-weight:800;color:var(--gray-600);margin:10px 0 4px">💬 Thread</div>
-      ${msgsHTML}
-      ${claim.status !== 'rejected' ? `
-        <div class="reply-row" style="margin-top:8px">
-          <textarea id="claimer-reply-ta" placeholder="Send a message to the poster…"></textarea>
-          <button class="reply-btn" id="claimer-reply-btn">Send</button>
-        </div>` : ''}
-      ${handoverHTML}
     </div>`;
+}
 
-  const view = $('claim-thread-view');
-  view.innerHTML = html;
-  view.style.display = '';
+function sendClaimerReply(itemId, claimId){
+  const ta   = $('claimer-reply-ta');
+  const text = ta.value.trim();
+  if(!text) return;
+  const items = loadItems();
+  const item  = items.find(i=>i.id===itemId);
+  const claim = item?.claims?.find(c=>c.id===claimId);
+  if(!claim) return;
+  claim.messages = claim.messages||[];
+  claim.messages.push({from:'claimer', text, ts:ts()});
+  saveItems(items);
+  ta.value='';
+  showToast('Message sent!','success');
+  lookupClaim();
+}
 
-  const replyBtn = $('claimer-reply-btn');
-  if (replyBtn) {
-    replyBtn.addEventListener('click', () => {
-      const ta = $('claimer-reply-ta');
-      const text = ta ? ta.value.trim() : '';
-      if (!text) return;
-      const items = load();
-      const it = items.find(i => i.id === item.id);
-      if (!it) return;
-      const cl = (it.claims || []).find(c => c.code === claim.code);
-      if (!cl) return;
-      cl.messages.push({ from: 'claimer', text, ts: Date.now() });
-      save(items);
-      showToast('Message sent!', 'success');
-      // re-render with updated data
-      renderClaimThread(it, cl);
-    });
+/* ══════════════════════════════════════════════
+   HERO ACTIONS
+══════════════════════════════════════════════ */
+function heroPost(type){
+  showTab('post');
+  setType(type);
+}
+
+/* ══════════════════════════════════════════════
+   MODALS
+══════════════════════════════════════════════ */
+function openModal(id){  $(id).classList.add('open');    }
+function closeModal(id){ $(id).classList.remove('open'); }
+
+/* ══════════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════════ */
+let toastTimer;
+function showToast(msg, type){
+  const t=$('toast');
+  t.textContent=msg;
+  t.className='toast'+(type?' '+type:'');
+  void t.offsetWidth;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3200);
+}
+function showFieldError(elId, msg){
+  const el=$(elId);
+  if(!el) return;
+  el.textContent=msg;
+  el.style.display='';
+}
+
+/* ══════════════════════════════════════════════
+   CONFETTI
+══════════════════════════════════════════════ */
+function launchConfetti(){
+  const colors=['#facc15','#f43f5e','#10b981','#60a5fa','#a78bfa','#fb923c'];
+  for(let i=0;i<60;i++){
+    const el=document.createElement('div');
+    el.className='confetti-piece';
+    el.style.left=Math.random()*100+'vw';
+    el.style.background=colors[Math.floor(Math.random()*colors.length)];
+    el.style.width=(6+Math.random()*8)+'px';
+    el.style.height=(6+Math.random()*8)+'px';
+    el.style.borderRadius=Math.random()>0.5?'50%':'2px';
+    el.style.animationDelay=(Math.random()*0.8)+'s';
+    el.style.animationDuration=(1.8+Math.random()*1.2)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),3500);
   }
 }
-
-// ── GUIDED TOUR ───────────────────────────────────────────
-const TOUR_KEY = 'foundit_tour_done';
-let tourStep = 0;
-let tourActive = false;
-
-function getTourSteps() {
-  return [
-    { sel: () => document.querySelector('.tabs'),       text: 'Switch between the board, posting, returned items, and your claims.' },
-    { sel: () => document.querySelector('.filter-bar'), text: 'Filter by Lost or Found, pick a category, or search.' },
-    { sel: () => document.querySelector('.action-btn'), text: 'Tap here to submit a claim privately. No phone numbers shared!' },
-    { sel: () => document.querySelector('.match-chip'), text: 'We auto-suggest matching lost & found items.', optional: true },
-    { sel: () => document.querySelector('[data-tab="post"]'), text: 'Lost or found something? Post it here with a photo and a secret PIN.' },
-  ];
+function showReunitedCelebration(){
+  launchConfetti();
+  showToast('🎉 Item marked as Returned! Great work!', 'success');
 }
 
-function startTour() {
-  if (currentTab !== 'board') document.querySelector('[data-tab="board"]').click();
-  tourStep = 0;
-  tourActive = true;
+/* ══════════════════════════════════════════════
+   GUIDED TOUR
+══════════════════════════════════════════════ */
+const TOUR_STEPS = [
+  { selector:'#place-select',    label:'Step 1 of 6', text:'Choose your school or colony from the place picker. Everything is scoped to this location.' },
+  { selector:'#tab-post',        label:'Step 2 of 6', text:'Click "Post Item" to report a lost or found item. Fill in details and set a PIN to manage it.' },
+  { selector:'#filter-bar',      label:'Step 3 of 6', text:'Use the filter bar to view Lost or Found items, filter by category, or search by keyword.' },
+  { selector:'#cards-grid',      label:'Step 4 of 6', text:'Browse cards on the board. Yellow chips show potential matches! Click a card to see full details.' },
+  { selector:'#tab-claims',      label:'Step 5 of 6', text:'Submit a claim on any item. You\'ll get an 8-character code — use it here to track replies.' },
+  { selector:'#tab-returned',    label:'Step 6 of 6', text:'Once a poster approves a claim and handover is confirmed, the item moves here. 🎉' },
+];
+let tourIndex=0;
+
+function startTour(){
+  showTab('board');
+  tourIndex=0;
   $('tour-overlay').classList.remove('hidden');
-  showTourStep();
+  renderTourStep();
 }
-
-function endTour() {
-  tourActive = false;
+function renderTourStep(){
+  const step=TOUR_STEPS[tourIndex];
+  const target=document.querySelector(step.selector);
+  const hl=$('tour-highlight');
+  const tt=$('tour-tooltip');
+  $('tour-step-label').textContent=step.label;
+  $('tour-step-text').textContent=step.text;
+  $('tour-back').style.display=tourIndex===0?'none':'';
+  $('tour-next').textContent=tourIndex===TOUR_STEPS.length-1?'Finish':'Next →';
+  if(target){
+    const r=target.getBoundingClientRect();
+    hl.style.cssText=`display:block;top:${r.top-6}px;left:${r.left-6}px;width:${r.width+12}px;height:${r.height+12}px`;
+    const ttTop=r.bottom+16>window.innerHeight-200?r.top-16-180:r.bottom+16;
+    tt.style.cssText=`display:block;top:${Math.max(8,ttTop)}px;left:${Math.min(r.left,window.innerWidth-316)}px`;
+    target.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+}
+function tourStep(dir){
+  tourIndex+=dir;
+  if(tourIndex<0)tourIndex=0;
+  if(tourIndex>=TOUR_STEPS.length){ endTour(); return; }
+  renderTourStep();
+}
+function endTour(){
   $('tour-overlay').classList.add('hidden');
-  $('tour-highlight').style.display = 'none';
-  $('tour-tooltip').style.display = 'none';
-  localStorage.setItem(TOUR_KEY, '1');
+  $('tour-highlight').style.display='none';
+  $('tour-tooltip').style.display='none';
 }
 
-function showTourStep() {
-  const steps = getTourSteps();
-  while (tourStep < steps.length && steps[tourStep].optional && !steps[tourStep].sel()) {
-    tourStep++;
-  }
-  if (tourStep >= steps.length) { endTour(); return; }
-
-  const step = steps[tourStep];
-  const el = step.sel();
-  if (!el) { tourStep++; showTourStep(); return; }
-
-  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  setTimeout(() => positionTour(el, steps), 320);
-
-  $('tour-step-label').textContent = `Step ${tourStep + 1} of ${steps.filter(s => !(s.optional && !s.sel())).length}`;
-  $('tour-text').textContent = step.text;
-  $('tour-next').textContent = isLastVisible(steps) ? "Let's go! 🚀" : 'Next';
-  $('tour-back').style.visibility = tourStep === 0 ? 'hidden' : '';
-  $('tour-highlight').style.display = '';
-  $('tour-tooltip').style.display = '';
+/* ══════════════════════════════════════════════
+   HELPERS
+══════════════════════════════════════════════ */
+function escHtml(str){
+  return (str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
+function capFirst(str){ return str ? str.charAt(0).toUpperCase()+str.slice(1) : ''; }
 
-function isLastVisible(steps) {
-  for (let i = tourStep + 1; i < steps.length; i++) {
-    if (!steps[i].optional || steps[i].sel()) return false;
-  }
-  return true;
-}
-
-function positionTour(el, steps) {
-  const r = el.getBoundingClientRect();
-  const hl = $('tour-highlight');
-  const tt = $('tour-tooltip');
-  const PAD = 6;
-
-  hl.style.top    = (r.top  - PAD) + 'px';
-  hl.style.left   = (r.left - PAD) + 'px';
-  hl.style.width  = (r.width  + PAD * 2) + 'px';
-  hl.style.height = (r.height + PAD * 2) + 'px';
-
-  const TT_W = Math.min(300, window.innerWidth - 24);
-  const TT_GAP = 14;
-  let top, left;
-
-  if (r.bottom + TT_GAP + 20 < window.innerHeight) {
-    top = r.bottom + TT_GAP;
-  } else {
-    top = r.top - TT_GAP - tt.offsetHeight;
-    if (top < 8) top = r.bottom + TT_GAP;
-  }
-  left = r.left;
-  if (left + TT_W > window.innerWidth - 8) left = window.innerWidth - TT_W - 8;
-  if (left < 8) left = 8;
-  if (window.innerWidth <= 600) { left = 12; }
-
-  tt.style.top  = top  + 'px';
-  tt.style.left = left + 'px';
-  tt.style.width = TT_W + 'px';
-}
-
-$('tour-next').addEventListener('click', () => { tourStep++; showTourStep(); });
-$('tour-back').addEventListener('click', () => { if (tourStep > 0) { tourStep--; showTourStep(); } });
-$('tour-skip').addEventListener('click', endTour);
-$('tour-overlay').addEventListener('click', endTour);
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && tourActive) endTour(); });
-
-// ── PLACE PICKER ─────────────────────────────────────────
-function buildPlaceSelect() {
-  const sel = $('place-select');
-  const places = loadPlaces();
-  const schools = places.filter(p => p.type === 'school');
-  const colonies = places.filter(p => p.type === 'colony');
-  const cur = getSelectedPlaceId();
-  sel.innerHTML =
-    `<optgroup label="🏫 Schools">${schools.map(p=>`<option value="${p.id}"${p.id===cur?' selected':''}>${placeEmoji(p.type)} ${p.name}</option>`).join('')}</optgroup>` +
-    `<optgroup label="🏘️ Colonies">${colonies.map(p=>`<option value="${p.id}"${p.id===cur?' selected':''}>${placeEmoji(p.type)} ${p.name}</option>`).join('')}</optgroup>`;
-}
-
-function onPlaceChange(id) {
-  setSelectedPlaceId(id);
+/* ══════════════════════════════════════════════
+   INIT
+══════════════════════════════════════════════ */
+(function init(){
+  initDarkMode();
+  seedData();
+  const places=loadPlaces();
+  currentPlaceId=places[0]?.id||'p1';
+  renderPlaceSelect();
   renderBoard();
-}
-
-let apType = 'school';
-function setAPType(t) {
-  apType = t;
-  $('apt-school').classList.toggle('active', t==='school');
-  $('apt-colony').classList.toggle('active', t==='colony');
-}
-
-function openAddPlace() {
-  $('ap-name').value = '';
-  $('err-ap-name').textContent = '';
-  apType = 'school';
-  $('apt-school').classList.add('active');
-  $('apt-colony').classList.remove('active');
-  $('add-place-modal').classList.add('open');
-  setTimeout(()=>$('ap-name').focus(),200);
-}
-
-function submitAddPlace() {
-  const name = $('ap-name').value.trim();
-  if (!name) { $('err-ap-name').textContent = 'Name is required.'; return; }
-  const places = loadPlaces();
-  const id = 'p' + uuid();
-  places.push({ id, name, type: apType });
-  savePlaces(places);
-  setSelectedPlaceId(id);
-  buildPlaceSelect();
-  $('add-place-modal').classList.remove('open');
-  renderBoard();
-  showToast(`✅ Added "${name}"`, 'success');
-}
-
-// ── HOW IT WORKS ─────────────────────────────────────────
-function showHIW() { $('hiw-banner').style.display = ''; }
-function dismissHIW() {
-  $('hiw-banner').style.display = 'none';
-  localStorage.setItem('foundit_hiw_seen', '1');
-}
-if (!localStorage.getItem('foundit_hiw_seen')) showHIW();
-
-// ── INIT ─────────────────────────────────────────────────
-initSamples();
-buildPlaceSelect();
-renderBoard();
+  updateStats();
+  updateHeroCounters();
+})();
 </script>
-
-<footer>
-  <strong>FoundIt</strong> • Helping our school &amp; colony get their things back 💚<br/>
-  <span class="footer-warn">⚠️ Never share your phone number or address</span>
-</footer>
-
 </body>
 </html>
